@@ -569,7 +569,7 @@ def asosiy_handler(message):
                 "✅ Admin tomonidan tezkor qo'llab-quvvatlash\n\n"
                 "💳 Obuna narxi: oyiga 29 000 so'm\n"
                 "📥 To'lov uchun karta (nusxalash uchun ustiga bosing):\n"
-                "5614681229045640 (Azimov Behruz)\n\n"
+                chr(96) + "5614681229045640" + chr(96) + " (Azimov Behruz)\n\n"
                 "📸 To'lovni amalga oshirgach, chek rasmini (skrinshotini) shu yerga yuboring — admin 5 daqiqa ichida obunangizni faollashtiradi!",
                 parse_mode="Markdown"
             )
