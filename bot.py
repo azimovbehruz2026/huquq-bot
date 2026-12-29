@@ -699,7 +699,8 @@ def admin_amalini_bajarish(message):
 
     elif holat == "ball_qoshish":
         qismlar = message.text.strip().split()
-        if len(qismlar) == 2 and qismlar[0].isdigit() and qismlar[1].lstrip("-").isdigit():uid = int(qismlar[0])
+        if len(qismlar) == 2 and qismlar[0].isdigit() and qismlar[1].lstrip("-").isdigit():
+            uid = int(qismlar[0])
             qoshiladigan_ball = int(qismlar[1])
             if uid in foydalanuvchilar_balli:
                 foydalanuvchilar_balli[uid]["ball"] += qoshiladigan_ball
