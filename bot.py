@@ -496,8 +496,49 @@ def asosiy_handler(message):
 
     # 3. NATIJALARIM
     elif matn == "Natijalarim":
-        ball = foydalanuvchilar_balli[user_id]["ball"]
-        bot.send_message(message.chat.id, f"📊 Sizning to'plagan ballingiz: {ball} ball")
+        user_info = foydalanuvchilar_balli.get(user_id, {"ism": message.from_user.first_name, "ball": 0, "takliflar": 0})
+        ball = user_info.get("ball", 0)
+        taklif = user_info.get("takliflar", 0)
+        status = "💎 Premium obuna" if user_id in premium_users else "🆓 Oddiy tarif"
+
+        if ball >= 300:
+            daraja = "🏛 Oliy sudya"
+        elif ball >= 150:
+            daraja = "👔 Advokat"
+        elif ball >= 50:
+            daraja = "⚖️ Yurist maslahatchi"
+        else:
+            daraja = "🎓 Huquqshunos talaba"
+
+        bot.send_message(
+            message.chat.id,
+            f"📊 Shaxsiy kabinet va natijalaringiz:\n\n"
+            f"👤 Ism: {user_info.get('ism', message.from_user.first_name)}\n"
+            f"🎖 Unvoningiz: {daraja}\n"
+            f"💰 To'plagan ballingiz: {ball} ball\n"
+            f"👥 Taklif qilgan do'stlar: {taklif} nafar\n"
+            f"⭐️ Tarifingiz: {status}",
+            parse_mode="Markdown"
+        )
+
+    # 4. REYTING
+    elif matn == "Reyting":
+        saralangan = sorted(foydalanuvchilar_balli.items(), key=lambda x: x[1].get("ball", 0), reverse=True)
+        reyting_matni = "🏆 Eng bilimdon huquqshunoslar (Top-10):\n\n"
+        medallar = {1: "🥇", 2: "🥈", 3: "🥉"}
+        mening_ornim = None
+
+        for i, (uid, u) in enumerate(saralangan, 1):
+            if uid == user_id:
+                mening_ornim = i
+            if i <= 10:
+                belgi = medallar.get(i, f"{i}.")
+                reyting_matni += f"{belgi} {u.get('ism', 'Foydalanuvchi')} — {u.get('ball', 0)} ball\n"
+
+        if mening_ornim:
+            reyting_matni += f"\n📍 Sizning umumiy reytingdagi o'rningiz: {mening_ornim}-o'rin"
+
+        bot.send_message(message.chat.id, reyting_matni, parse_mode="Markdown")
 
     # 4. REYTING
     elif matn == "Reyting":
@@ -522,14 +563,30 @@ def asosiy_handler(message):
         )
     elif "taklif qilish" in matn:
         bot_username = bot.get_me().username
-        havola = f"https://t.me/{bot_username}?start={user_id}"
-        user_data = foydalanuvchilar_balli.get(user_id, 0)
+        havola = f"https://t.me{bot_username}?start={user_id}"
+        user_data = foydalanuvchilar_balli.get(user_id, {})
         taklif = user_data.get("takliflar", 0) if isinstance(user_data, dict) else 0
+
+        ulashish_matni = (
+            "⚖️ Huquq fanidan Milliy sertifikat va OTM imtihonlariga tayyorlanayapsizmi?\n"
+            "Testlar ishlang, Konstitutsiya moddalarini o'rganing va reytingda bellashing!"
+        )
+        markup = types.InlineKeyboardMarkup()
+        markup.add(
+            types.InlineKeyboardButton(
+                "📤 Do'stlarga ulashish",
+                url=f"https://t.me{havola}&text={ulashish_matni}"
+            )
+        )
+
         bot.send_message(
             message.chat.id,
-            f"🤝 Do'stlaringizni taklif qiling va har bir do'stingiz uchun +15 ball oling!\n\n"
-            f"👥 Siz taklif qilganlar: {taklif} nafar\n\n"
-            f"🔗 Sizning shaxsiy havolangiz:\n{havola}"
+            f"🤝 Do'stlarni taklif qilish dasturi\n\n"
+            f"Har bir taklif qilingan do'stingiz uchun sizga +15 ball beriladi!\n\n"
+            f"👥 Siz taklif qilganlar: {taklif} nafar\n"
+            f"🔗 Shaxsiy havolangiz:\n{havola}",
+            parse_mode="Markdown",
+            reply_markup=markup
         )
 ADMIN_ID = 8311257762
 
