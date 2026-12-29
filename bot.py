@@ -233,6 +233,28 @@ testlar = [
         "togri": "C) Erishsa bo'ladigan"
     }
 ]
+konstitutsiya_moddalari = {
+    1: "1-modda. O'zbekiston — boshqaruvning respublika shakliga ega bo'lgan suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat. Davlatning «O'zbekiston Respublikasi» va «O'zbekiston» degan nomlari bir ma'noni anglatadi.",
+    2: "2-modda. Davlat xalq irodasini ifoda etib, uning manfaatlariga xizmat qiladi. Davlat organlari va mansabdor shaxslar jamiyat va fuqarolar oldida mas'uldirlar.",
+    3: "3-modda. O'zbekiston Respublikasi o'zining milliy-davlat va ma'muriy-hududiy tuzilishini, davlat hokimiyati organlarining tizimini belgilaydi, ichki va tashqi siyosatini amalga oshiradi. O'zbekistonning davlat chegarasi va hududi daxlsiz va bo'linmasdir.",
+    4: "4-modda. O'zbekiston Respublikasining davlat tili o'zbek tilidir. O'zbekiston Respublikasi o'z hududida istiqomat qiluvchi millat va elatlarning tillari, urf-odatlari va an'analari hurmat qilinishini ta'minlaydi, ularning rivojlanishi uchun sharoit yaratadi.",
+    5: "5-modda. O'zbekiston Respublikasi qonun bilan tasdiqlanadigan o'z davlat ramzlari — bayrog'i, gerbi va madhiyasiga ega. Davlat ramzlari davlat himoyasidadir.",
+    6: "6-modda. O'zbekiston Respublikasining poytaxti — Toshkent shahri.",
+    7: "7-modda. Xalq davlat hokimiyatining birdan-bir manbaidir. O'zbekiston Respublikasida davlat hokimiyati xalq manfaatlarini ko'zlab va Konstitutsiya hamda uning asosida qabul qilingan qonunlar vakolat bergan organlar tomonidangina amalga oshiriladi.",
+    8: "8-modda. O'zbekiston xalqini millatidan qat'i nazar, O'zbekiston Respublikasining fuqarolari tashkil etadi.",
+    9: "9-modda. Jamiyat va davlat hayotining eng muhim masalalari xalq muhokamasiga taqdim etiladi, umumxalq ovoziga — referendumga qo'yiladi. O'zbekiston Respublikasida referendum o'tkazish tartibi qonun bilan belgilanadi.",
+    10: "10-modda. O'zbekiston xalqi nomidan faqat u saylagan O'zbekiston Respublikasi Oliy Majlisi va Prezidenti ish olib borishi mumkin. Jamiyatning biron-bir qismi, siyosiy partiya, jamoat birlashmasi, ijtimoiy harakat yoki alohida shaxs O'zbekiston xalqi nomidan ish olib borishga haqli emas.",
+    11: "11-modda. O'zbekiston Respublikasi davlat hokimiyatining tizimi — hokimiyatning qonun chiqaruvchi, ijro etuvchi va sud hokimiyatiga bo'linishi prinsipiga asoslanadi.",
+    12: "12-modda. O'zbekiston Respublikasida ijtimoiy hayot siyosiy institutlar, mafkuralar va fikrlarning xilma-xilligi asosida rivojlanadi. Hech qaysi mafkura davlat mafkurasi sifatida o'rnatilishi mumkin emas.",
+    13: "13-modda. O'zbekiston Respublikasida demokratiya umuminsoniy prinsiplarga asoslanadi, ularga ko'ra inson, uning hayoti, erkinligi, sha'ni, qadr-qimmati va boshqa ajralmas huquqlari oliy qadriyat hisoblanadi.",
+    14: "14-modda. Davlat o'z faoliyatini inson farovonligini va jamiyatning barqaror rivojlanishini ta'minlash maqsadida qonuniylik, ijtimoiy adolat va birdamlik prinsiplari asosida amalga oshiradi.",
+    15: "15-modda. O'zbekiston Respublikasida Konstitutsiya va qonunlarning ustunligi so'zsiz tan olinadi. Konstitutsiya mamlakatning butun hududida oliy yuridik kuchga ega, to'g'ridan-to'g'ri amal qiladi. Agar xalqaro shartnomada O'zbekiston qonunidagidan boshqacha qoidalar belgilangan bo'lsa, xalqaro shartnoma qoidalari qo'llaniladi.",
+    16: "16-modda. Ushbu Konstitutsiyaning birorta qoidasi O'zbekiston Respublikasining huquq va manfaatlariga, asosiy prinsip va normalarga zarar yetkazadigan tarzda talqin etilishi mumkin emas. Birorta qonun yoki boshqa normativ-huquqiy hujjat Konstitutsiyaning prinsip va normalariga zid bo'lishi mumkin emas.",
+    17: "17-modda. O'zbekiston Respublikasi xalqaro munosabatlarning to'la huquqli subyektidir. Tashqi siyosati davlatlarning suveren tengligi, kuch ishlatmaslik yoki kuch bilan tahdid qilmaslik, chegaralarning buzilmasligi, hududiy yaxlitligi, nizolarni tinch yo'l bilan hal etish, ichki ishlarga aralashmaslik prinsiplariga asoslanadi.",18: "18-modda. O'zbekiston Respublikasi davlatlar va xalqaro tashkilotlar bilan ikki va ko'p tomonlama munosabatlarni har taraflama rivojlantirishga qaratilgan tinchliksevar tashqi siyosatni amalga oshiradi.",
+    19: "19-modda. O'zbekiston Respublikasida insonning huquq va erkinliklari e'tirof etiladi va kafolatlanadi. Inson huquq va erkinliklari har kimga tug'ilganidan boshlab tegishli bo'ladi. Barcha fuqarolar jinsi, irqi, millati, tili, dini, e'tiqodi, ijtimoiy kelib chiqishi, mavqeidan qat'i nazar, qonun oldida tengdirlar.",
+    20: "20-modda. Insonning Konstitutsiya va qonunlarda mustahkamlab qo'yilgan huquq va erkinliklari daxlsizdir hamda ulardan sud qarorisiz mahrum etishga yoki ularni cheklab qo'yishga hech kim haqli emas. Inson bilan davlat organlarining o'zaro munosabatlarida yuzaga keladigan qonunchilikdagi barcha ziddiyatlar va noaniqliklar inson foydasiga talqin etiladi.",
+    21: "21-modda. Har bir inson o'z shaxsini erkin kamol toptirish huquqiga ega. Insonning huquq va erkinliklari faqat qonunga muvofiq va faqat konstitutsiyaviy tuzumni, aholining sog'lig'ini, ijtimoiy axloqni, boshqa shaxslarning huquqlarini himoya qilish, jamoat xavfsizligini hamda jamoat tartibini ta'minlash maqsadida zarur bo'lgan doirada cheklanishi mumkin."
+}
 #ADMIN_ID = 8311257762 # <--- O'ZINGIZNING TELEGRAM ID RAQAMINGIZNI YOZING
 
 # Foydalanuvchi qaysi savolda turganini bilish uchun
@@ -396,15 +418,81 @@ def asosiy_handler(message):
     # 2. QONUNCHILIK
     elif matn == "Qonunchilik":
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-        markup.add(types.KeyboardButton("📜 Konstitutsiya"), types.KeyboardButton("💼 Mehnat kodeksi"))
-        markup.add(types.KeyboardButton("⚖️ Jinoyat kodeksi"), types.KeyboardButton("⬅️ Asosiy menyu"))
-        bot.send_message(message.chat.id, "Qaysi hujjat haqida ma'lumot kerak?", reply_markup=markup)
-    elif matn == "📜 Konstitutsiya":
-        bot.send_message(message.chat.id, "📜 O'zbekiston Respublikasi Konstitutsiyasi — davlatning Asosiy qonuni bo'lib, 6 bo'lim, 27 bob va 155 moddadan iborat.")
-    elif matn == "💼 Mehnat kodeksi":
-        bot.send_message(message.chat.id, "💼 Mehnat kodeksi xodimlar va ish beruvchilar o'rtasidagi mehnat munosabatlarini tartibga soladi.")
-    elif matn == "⚖️ Jinoyat kodeksi":
-        bot.send_message(message.chat.id, "⚖️ Jinoyat kodeksi qanday ijtimoiy xavfli qilmishlar jinoyat ekanligini va ular uchun jazo choralarini belgilaydi.")
+        markup.add(types.KeyboardButton("📘 1-kun: Konstitutsiya (1–21-m)"))
+        markup.add(types.KeyboardButton("📖 Atamalar lug'ati"), types.KeyboardButton("🔍 Modda qidirish"))
+        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
+        bot.send_message(
+            message.chat.id,
+            "⚖️ Qonunchilik to'plami (Milliy sertifikat dasturi)\n\n"
+            "Kerakli bo'limni tanlang yoki istalgan modda raqamini yozib yuboring (masalan: 15):",
+            parse_mode="Markdown",
+            reply_markup=markup
+        )
+
+    elif matn == "📘 1-kun: Konstitutsiya (1–21-m)":
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        markup.add(types.KeyboardButton("I bob (1–6-moddalar)"), types.KeyboardButton("II bob (7–14-moddalar)"))
+        markup.add(types.KeyboardButton("III–IV bob (15–18-moddalar)"), types.KeyboardButton("V bob (19–21-moddalar)"))
+        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
+        bot.send_message(
+            message.chat.id,
+            "📜 O'zbekiston Respublikasi Konstitutsiyasi (1–21-moddalar)\n\n"
+            "• Qabul qilingan: 30.04.2023 (01.05.2023 dan kuchda)\n"
+            "• Tuzilishi: 6 bo'lim, 27 bob, 155 modda\n\n"
+            "Qaysi bob moddalarini o'qimoqchisiz?",
+            parse_mode="Markdown",
+            reply_markup=markup
+        )
+
+    elif matn == "I bob (1–6-moddalar)":
+        javob = "📌 I bob. Davlat suvereniteti (1–6-moddalar):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(1, 7))
+        bot.send_message(message.chat.id, javob, parse_mode="Markdown")
+
+    elif matn == "II bob (7–14-moddalar)":
+        javob = "📌 II bob. Xalq hokimiyatchiligi (7–14-moddalar):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(7, 15))
+        bot.send_message(message.chat.id, javob, parse_mode="Markdown")
+
+    elif matn == "III–IV bob (15–18-moddalar)":
+        javob = "📌 III–IV boblar. Konstitutsiya ustunligi va Tashqi siyosat:\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(15, 19))
+        bot.send_message(message.chat.id, javob, parse_mode="Markdown")
+
+    elif matn == "V bob (19–21-moddalar)":
+        javob = "📌 V bob. Inson huquqlari umumiy qoidalari (19–21-moddalar):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(19, 22))
+        bot.send_message(message.chat.id, javob, parse_mode="Markdown")
+
+    elif matn == "📖 Atamalar lug'ati":
+        bot.send_message(
+            message.chat.id,
+            "📖 1-kun to'plami bo'yicha yuridik atamalar:\n\n"
+            "• Shaxs — huquqiy munosabatlarning alohida ishtirokchisi, inson tushunchasining yuksak ko'rinishi.\n"
+            "• Jamiyat — muayyan hududda yashovchi, o'z ehtiyoj va manfaatlariga ko'ra birlashgan kishilar jamoasi.\n"
+            "• Davlat — muayyan hududda ommaviy hokimiyatni amalga oshiruvchi, suverenitetga ega mustaqil siyosiy tashkilot.\n"
+            "• Konfederatsiya — suvereniteti va mustaqilligini saqlagan holda biror maqsadga erishish uchun birlashgan davlatlar ittifoqi.\n"
+            "• Pluralizm — ijtimoiy hayotda fikrlar turli xilligi.\n"
+            "• SMART — S (aniq), M (o'lchovli), A (erishsa bo'ladigan), R (hayotiy), T (vaqt bilan o'lchanadigan).",
+            parse_mode="Markdown"
+        )
+
+    elif matn == "🔍 Modda qidirish":
+        bot.send_message(
+            message.chat.id,
+            "🔍 Kerakli modda raqamini yozib yuboring (masalan: 10 yoki 20):",
+            parse_mode="Markdown"
+        )
+
+    elif matn.replace("-modda", "").strip().isdigit():
+        modda_raqami = int(matn.replace("-modda", "").strip())
+        if modda_raqami in konstitutsiya_moddalari:
+            bot.send_message(message.chat.id, f"📜 {konstitutsiya_moddalari[modda_raqami]}", parse_mode="Markdown")
+        else:
+            bot.send_message(
+                message.chat.id,
+                f"⏳ {modda_raqami}-modda tez orada keyingi kunlar to'plami bilan bazaga qo'shiladi!\nHozircha 1 dan 21 gacha bo'lgan moddalarni o'qishingiz mumkin.",
+                parse_mode="Markdown"
+            )
+
+    elif matn == "⬅️ Asosiy menyu":
+        bot.send_message(message.chat.id, "🏠 Asosiy menyu:", reply_markup=asosiy_menyu())
 
     # 3. NATIJALARIM
     elif matn == "Natijalarim":
