@@ -9,6 +9,7 @@ import json
 import os
 import random
 foydalanuvchi_testlari = {}
+admin_holati = {}
 
 BAZA_FAYL = "baza.json"
 
@@ -623,7 +624,95 @@ def check_qabul_qilish(message):
         reply_markup=markup
     )
 
-@bot.callback_query_handler(func=lambda call: call.data.startswith(("ok_", "no_")))
+@bot.callback_query_handler(func=lambda call: call.data.startswith(("ok_", "no_")))@bot.message_handler(commands=['admin'])
+def admin_panel_ochish(message):
+    if message.chat.id == ADMIN_ID:
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        markup.add(types.KeyboardButton("📊 Statistika"), types.KeyboardButton("📢 Hammaga xabar yuborish"))
+        markup.add(types.KeyboardButton("💎 Premium berish"), types.KeyboardButton("💰 Ball qo'shish"))
+        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
+        bot.send_message(
+            message.chat.id,
+            "⚙️ Admin boshqaruv paneliga xush kelibsiz!\n\nKerakli bo'limni tanlang:",
+            parse_mode="Markdown",
+            reply_markup=markup
+        )
+
+@bot.message_handler(func=lambda m: m.chat.id == ADMIN_ID and m.text in ["📊 Statistika", "📢 Hammaga xabar yuborish", "💎 Premium berish", "💰 Ball qo'shish"])
+def admin_tugmalari(message):
+    matn = message.text
+    if matn == "📊 Statistika":
+        jami_users = len(foydalanuvchilar_balli)
+        jami_premium = len(premium_users)
+        jami_test = len(testlar)
+        jami_modda = len(konstitutsiya_moddalari)
+        bot.send_message(
+            message.chat.id,
+            f"📊 Botning joriy statistikasi:\n\n"
+            f"👥 Jami foydalanuvchilar: {jami_users} nafar\n"
+            f"💎 Premium obunachilar: {jami_premium} nafar\n"
+            f"📝 Bazadagi testlar: {jami_test} ta\n"
+            f"📜 Bazadagi moddalar: {jami_modda} ta",
+            parse_mode="Markdown"
+        )
+    elif matn == "📢 Hammaga xabar yuborish":
+        admin_holati[ADMIN_ID] = "rassilka"
+        bot.send_message(message.chat.id, "📢 Barcha foydalanuvchilarga yuboriladigan xabar matnini yozing (bekor qilish uchun ⬅️ Asosiy menyu bosing):", parse_mode="Markdown")
+    elif matn == "💎 Premium berish":
+        admin_holati[ADMIN_ID] = "premium_berish"
+        bot.send_message(message.chat.id, "💎 Premium beriladigan foydalanuvchining Telegram ID raqamini yuboring:", parse_mode="Markdown")
+    elif matn == "💰 Ball qo'shish":
+        admin_holati[ADMIN_ID] = "ball_qoshish"
+        bot.send_message(message.chat.id, "💰 Foydalanuvchi ID raqami va ballni bitta bo'sh joy bilan yozing.\nMasalan: 123456789 50", parse_mode="Markdown")
+
+@bot.message_handler(func=lambda m: m.chat.id == ADMIN_ID and ADMIN_ID in admin_holati)
+def admin_amalini_bajarish(message):
+    if message.text == "⬅️ Asosiy menyu":
+        del admin_holati[ADMIN_ID]
+        bot.send_message(message.chat.id, "🏠 Asosiy menyu:", reply_markup=asosiy_menyu())
+        return
+
+    holat = admin_holati.pop(ADMIN_ID)
+
+    if holat == "rassilka":
+        yuborildi = 0
+        for uid in list(foydalanuvchilar_balli.keys()):
+            try:
+                bot.send_message(uid, f"📢 Yangilik:\n\n{message.text}", parse_mode="Markdown")
+                yuborildi += 1
+            except Exception:
+                pass
+        bot.send_message(message.chat.id, f"✅ Xabar {yuborildi} nafar foydalanuvchiga muvaffaqiyatli yuborildi!", parse_mode="Markdown")
+
+    elif holat == "premium_berish":
+        if message.text.strip().isdigit():
+            uid = int(message.text.strip())
+            premium_users.add(uid)
+            bazani_saqlash()
+            bot.send_message(message.chat.id, f"✅ {uid} foydalanuvchisiga 💎 Premium faollashtirildi!", parse_mode="Markdown")
+            try:
+                bot.send_message(uid, "🎉 Tabriklaymiz! Admin tomonidan sizga 💎 Premium obuna faollashtirildi!", parse_mode="Markdown")
+            except Exception:
+                pass
+        else:
+            bot.send_message(message.chat.id, "❌ Xato! Faqat raqamlardan iborat ID kiriting.")
+
+    elif holat == "ball_qoshish":
+        qismlar = message.text.strip().split()
+        if len(qismlar) == 2 and qismlar[0].isdigit() and qismlar[1].lstrip("-").isdigit():uid = int(qismlar[0])
+            qoshiladigan_ball = int(qismlar[1])
+            if uid in foydalanuvchilar_balli:
+                foydalanuvchilar_balli[uid]["ball"] += qoshiladigan_ball
+                bazani_saqlash()
+                bot.send_message(message.chat.id, f"✅ {uid} hisobiga {qoshiladigan_ball} ball qo'shildi!", parse_mode="Markdown")
+                try:
+                    bot.send_message(uid, f"🎁 Admin tomonidan sizga {qoshiladigan_ball} ball taqdim etildi!", parse_mode="Markdown")
+                except Exception:
+                    pass
+            else:
+                bot.send_message(message.chat.id, "❌ Bunday ID raqamli foydalanuvchi bazada topilmadi.")
+        else:
+            bot.send_message(message.chat.id, "❌ Noto'g'ri format! Masalan: 123456789 50 ko'rinishida yozing.", parse_mode="Markdown")
 def admin_javobi(call):
     action, user_id = call.data.split("_")
     user_id = int(user_id)
