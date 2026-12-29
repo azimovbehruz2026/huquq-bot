@@ -8,7 +8,7 @@ bot = telebot.TeleBot(TOKEN)
 import json
 import os
 import random
-import urllib.parse
+import urillib.parse
 foydalanuvchi_testlari = {}
 
 BAZA_FAYL = "baza.json"
@@ -551,17 +551,28 @@ def asosiy_handler(message):
 
     # 5. PREMIUM OBUNA
     elif matn == "Premium obuna":
-        bot.send_message(
-            message.chat.id,
-            "⭐️ Premium obuna imkoniyatlari:\n\n"
-            "✅ 500+ huquqiy testlarga cheksiz kirish\n"
-            "✅ Barcha kodekslar tahlili\n"
-            "✅ Maxsus sertifikat\n\n"
-            "💳 Narxi: oyiga 29 000 so'm\n"
-            "📩 To'lov uchun karta: '5614681229045640' (Azimov Behruz)\n"
-            "To'lov qilganingizdan so'ng, chek rasmini shu yerga yuboring:",
-            parse_mode="Markdown"
-        )
+        if user_id in premium_users:
+            bot.send_message(
+                message.chat.id,
+                "💎 Sizda Premium obuna faollashtirilgan!\n\n"
+                "✅ Barcha huquqiy testlar va qonun moddalari siz uchun to'liq ochiq.\n"
+                "Bilim olishda davom eting!",
+                parse_mode="Markdown"
+            )
+        else:
+            bot.send_message(
+                message.chat.id,
+                "💎 PREMIUM OBUNA IMKONIYATLARI:\n\n"
+                "✅ Milliy sertifikat dasturi asosidagi barcha mavzular bo'yicha yopiq testlar\n"
+                "✅ Konstitutsiya va kodekslarning to'liq moddalar bazasi\n"
+                "✅ Kunlik cheksiz test ishlash va reytingda yuqori o'rinlar\n"
+                "✅ Admin tomonidan tezkor qo'llab-quvvatlash\n\n"
+                "💳 Obuna narxi: oyiga 29 000 so'm\n"
+                "📥 To'lov uchun karta (nusxalash uchun ustiga bosing):\n"
+                "5614681229045640 (Azimov Behruz)\n\n"
+                "📸 To'lovni amalga oshirgach, chek rasmini (skrinshotini) shu yerga yuboring — admin 5 daqiqa ichida obunangizni faollashtiradi!",
+                parse_mode="Markdown"
+            )
     elif "taklif qilish" in matn:
         bot_username = bot.get_me().username
         slesh = chr(47)
@@ -591,9 +602,13 @@ ADMIN_ID = 8311257762
 
 
 @bot.message_handler(content_types=['photo'])
+@bot.message_handler(content_types=['photo'])
 def check_qabul_qilish(message):
-    bot.send_message(message.chat.id, "✅ Chek qabul qilindi! Admin tekshirib, tez orada Premium obunani faollashtiradi.")
+    bot.send_message(message.chat.id, "✅ Chek qabul qilindi! Admin tekshirib, tez orada Premium obunangizni faollashtiradi.")
     bot.forward_message(ADMIN_ID, message.chat.id, message.message_id)
+
+    ism = message.from_user.first_name
+    username = f"@{message.from_user.username}" if message.from_user.username else "yo'q"
 
     markup = types.InlineKeyboardMarkup()
     btn_ok = types.InlineKeyboardButton("✅ Tasdiqlash", callback_data=f"ok_{message.chat.id}")
@@ -602,7 +617,10 @@ def check_qabul_qilish(message):
 
     bot.send_message(
         ADMIN_ID,
-        f"👤 Yangi to'lov cheki!\nFoydalanuvchi ID: {message.chat.id}",
+        f"👤 Yangi to'lov cheki!\n\n"
+        f"• Ism: {ism}\n"
+        f"• Username: {username}\n"
+        f"• ID: {message.chat.id}",
         parse_mode="Markdown",
         reply_markup=markup
     )
