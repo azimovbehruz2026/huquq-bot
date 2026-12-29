@@ -7,6 +7,8 @@ bot = telebot.TeleBot(TOKEN)
 # Foydalanuvchilar ballarini saqlash uchun vaqtinchalik baza
 import json
 import os
+import random
+foydalanuvchi_testlari = {}
 
 BAZA_FAYL = "baza.json"
 
@@ -285,21 +287,21 @@ def admin_panel(message):
     bot.send_message(message.chat.id, "👨‍💻 Admin panelga xush kelibsiz:", reply_markup=markup)
 
 def savol_yuborish(chat_id, user_id):
-    indeks = joriy_savol.get(user_id, 0)
-    if indeks < len(testlar):
-        savol_data = testlar[indeks]
+    holat = foydalanuvchi_testlari.get(user_id)
+    if holat and holat["indeks"] < len(holat["savollar"]):
+        indeks = holat["indeks"]
+        jami = len(holat["savollar"])
+        savol_data = holat["savollar"][indeks]
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
         for v in savol_data["variantlar"]:
             markup.add(types.KeyboardButton(v))
         markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
-        bot.send_message(chat_id, savol_data["savol"], reply_markup=markup)
-    else:
         bot.send_message(
             chat_id,
-            f"🎉 Barcha testlar tugadi!\nSizning jami ballingiz: {foydalanuvchilar_balli[user_id]['ball']} ball",
-            reply_markup=asosiy_menyu()
+            f"❓ Savol {indeks + 1} / {jami}:\n\n{savol_data['savol']}",
+            parse_mode="Markdown",
+            reply_markup=markup
         )
-        joriy_savol[user_id] = 0
 
 @bot.message_handler(content_types=['text'])
 def asosiy_handler(message):
@@ -339,21 +341,58 @@ def asosiy_handler(message):
         bot.send_message(message.chat.id, "✍️ Barcha obunachilarga yuboriladigan xabar matnini yozing:", reply_markup=markup)
 
     elif matn == "Huquqiy testlar":
-        joriy_savol[user_id] = 0
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        markup.add(types.KeyboardButton("📘 1-kun: Shaxs, jamiyat va davlat"))
+        markup.add(types.KeyboardButton("🎲 Aralash testlar (10 ta)"))
+        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
+        bot.send_message(
+            message.chat.id,
+            "📚 Huquqiy testlar bo'limi\n\nO'zingizga kerakli yo'nalishni tanlang:",
+            parse_mode="Markdown",
+            reply_markup=markup
+        )
+
+    elif matn in ["📘 1-kun: Shaxs, jamiyat va davlat", "🎲 Aralash testlar (10 ta)"]:
+        tanlangan = random.sample(testlar, len(testlar)) if "1-kun" in matn else random.sample(testlar, min(10, len(testlar)))
+        foydalanuvchi_testlari[user_id] = {
+            "savollar": tanlangan,
+            "indeks": 0,
+            "togri_soni": 0
+        }
         savol_yuborish(message.chat.id, user_id)
 
     elif matn.startswith(("A)", "B)", "C)", "D)")):
-        indeks = joriy_savol.get(user_id, 0)
-        if indeks < len(testlar):
-            togri_javob = testlar[indeks]["togri"]
-            if matn == togri_javob:
-                foydalanuvchilar_balli[user_id]["ball"] += 10
-                bazani_saqlash()
-                bot.send_message(message.chat.id, "✅ To'g'ri! += 10 ball qo'shildi.")
-            else:
-                bot.send_message(message.chat.id, f"❌ Noto'g'ri! To'g'ri javob: {togri_javob}")
-            joriy_savol[user_id] = indeks + 1
-            savol_yuborish(message.chat.id, user_id)
+        if user_id in foydalanuvchi_testlari:
+            holat = foydalanuvchi_testlari[user_id]
+            indeks = holat["indeks"]
+            savollar_royxati = holat["savollar"]
+
+            if indeks < len(savollar_royxati):
+                togri_javob = savollar_royxati[indeks]["togri"]
+                if matn == togri_javob:
+                    foydalanuvchilar_balli[user_id]["ball"] += 10
+                    holat["togri_soni"] += 1
+                    bazani_saqlash()
+                    bot.send_message(message.chat.id, "✅ To'g'ri! +10 ball qo'shildi.")
+                else:
+                    bot.send_message(message.chat.id, f"❌ Noto'g'ri!\nTo'g'ri javob: {togri_javob}")
+
+                holat["indeks"] += 1
+                if holat["indeks"] < len(savollar_royxati):
+                    savol_yuborish(message.chat.id, user_id)
+                else:
+                    jami = len(savollar_royxati)
+                    togri = holat["togri_soni"]
+                    del foydalanuvchi_testlari[user_id]
+                    bot.send_message(
+                        message.chat.id,
+                        f"🏁 Test yakunlandi!\n\n"
+                        f"📊 Natijangiz: {jami} ta savoldan {togri} tasi to'g'ri\n"
+                        f"💰 Yig'ilgan ball: +{togri * 10} ball\n"
+                        f"🏆 Umumiy ballingiz: {foydalanuvchilar_balli[user_id]['ball']} ball",
+                        parse_mode="Markdown",
+                        reply_markup=asosiy_menyu()
+                    )
     # 2. QONUNCHILIK
     elif matn == "Qonunchilik":
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
