@@ -8,7 +8,7 @@ bot = telebot.TeleBot(TOKEN)
 import json
 import os
 import random
-import urillib.parse
+import urllib.parse
 foydalanuvchi_testlari = {}
 
 BAZA_FAYL = "baza.json"
