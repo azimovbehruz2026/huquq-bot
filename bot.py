@@ -624,7 +624,8 @@ def check_qabul_qilish(message):
         reply_markup=markup
     )
 
-@bot.callback_query_handler(func=lambda call: call.data.startswith(("ok_", "no_")))@bot.message_handler(commands=['admin'])
+@bot.callback_query_handler(func=lambda call: call.data.startswith(("ok_", "no_")))
+@bot.message_handler(commands=['admin'])
 def admin_panel_ochish(message):
     if message.chat.id == ADMIN_ID:
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
