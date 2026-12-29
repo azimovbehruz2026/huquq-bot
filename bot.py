@@ -31,178 +31,204 @@ foydalanuvchilar_balli, premium_users = bazani_yuklash()
 # Test savollari bazasi
 testlar = [
     {
-        "savol": "1. O'zbekiston Respublikasining Konstitutsiyasi qachon qabul qilingan?",
-        "variantlar": ["A) 1991-yil 1-sentabr", "B) 1992-yil 8-dekabr", "C) 1993-yil 2-mart", "D) 1995-yil 30-avgust"],
-        "togri": "B) 1992-yil 8-dekabr"
+        "savol": "1. Huquqshunoslik fanida «shaxs» tushunchasiga qanday ta'rif beriladi?",
+        "variantlar": [
+            "A) Jonli tabiatning biologik elementi",
+            "B) Kundalik so'zlashuvda ishlatiladigan ijtimoiy mavjudot",
+            "C) Ongli ravishda o'z faoliyatini boshqara oladigan, huquq va majburiyatlarga ega huquqiy munosabat ishtirokchisi",
+            "D) Faqat O'zbekiston Respublikasi fuqaroligiga ega bo'lgan kishi"
+        ],
+        "togri": "C) Ongli ravishda o'z faoliyatini boshqara oladigan, huquq va majburiyatlarga ega huquqiy munosabat ishtirokchisi"
     },
     {
-        "savol": "2. O'zbekistonda davlat hokimiyatining birdan-bir manbai kim?",
-        "variantlar": ["A) Prezident", "B) Oliy Majlis", "C) Xalq", "D) Vazirlar Mahkamasi"],
-        "togri": "C) Xalq"
+        "savol": "2. Quyidagilardan qaysi biri shaxs va jamiyat o‘rtasidagi «ma'naviy munosabatlar»ga misol bo‘ladi?",
+        "variantlar": [
+            "A) Mehnat va mulkiy munosabatlar",
+            "B) Bilim olish, tarixiy meros hamda ilmiy-texnik yutuqlardan foydalanish",
+            "C) Davlat organlariga murojaat qilish",
+            "D) Shartnomaviy munosabatlar"
+        ],
+        "togri": "B) Bilim olish, tarixiy meros hamda ilmiy-texnik yutuqlardan foydalanish"
     },
     {
-        "savol": "3. Yangi tahrirdagi O'zbekiston Respublikasi Konstitutsiyasi umumxalq referendumida qachon qabul qilindi?",
-        "variantlar": ["A) 2022-yil 8-dekabr", "B) 2023-yil 30-aprel", "C) 2023-yil 1-may", "D) 2024-yil 1-yanvar"],
-        "togri": "B) 2023-yil 30-aprel"
+        "savol": "3. Alisher Navoiy 1464–1469-yillarda Samarqandda qaysi mashhur faqih huzurida fiqh ilmidan dars olgan?",
+        "variantlar": [
+            "A) Burhoniddin Marg'inoniy",
+            "B) Abu Nasr Forobiy",
+            "C) Xoja Fazlulloh Abullays",
+            "D) Mahmud az-Zamaxshariy"
+        ],
+        "togri": "C) Xoja Fazlulloh Abullays"
     },
     {
-        "savol": "4. Konstitutsiyaga ko'ra O'zbekiston qanday davlat deb e'lon qilingan?",
-        "variantlar": ["A) Suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat", "B) Federativ va parlamentar respublika", "C) Konstitutsiyaviy monarxiya", "D) Faqat agrar-industrial davlat"],
-        "togri": "A) Suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat"
+        "savol": "4. Quyidagilardan qaysi biri «notijorat tashkilot» hisoblanadi?",
+        "variantlar": [
+            "A) Ulgurji savdo do'koni",
+            "B) Qurilish tashkiloti",
+            "C) Xayriya jamg'armasi",
+            "D) Savdo sotuv bo'limi"
+        ],
+        "togri": "C) Xayriya jamg'armasi"
     },
     {
-        "savol": "5. O'zbekiston Respublikasida o'lim jazosi taqiqlanganmi?",
-        "variantlar": ["A) Faqat og'ir jinoyatlarda qo'llaniladi", "B) Ha, Konstitutsiya bilan qat'iyan taqiqlangan", "C) Vaqtincha to'xtatilgan", "D) Sud qarori bilan ruxsat etiladi"],
-        "togri": "B) Ha, Konstitutsiya bilan qat'iyan taqiqlangan"
+        "savol": "5. «Jamoa» va «jamiyat» tushunchalarining o‘zaro nisbati qaysi javobda to‘g‘ri ko‘rsatilgan?",
+        "variantlar": [
+            "A) Har qanday jamoa jamiyat hisoblanadi",
+            "B) Har qanday jamoa ham jamiyat bo'lavermaydi, lekin istalgan jamiyat jamoa hisoblanadi",
+            "C) Jamiyat va jamoa mutlaqo bir xil ma'noni anglatadi",
+            "D) Jamiyatda biologik qonunlar ijtimoiy qonunlardan ustuvor turadi"
+        ],
+        "togri": "B) Har qanday jamoa ham jamiyat bo'lavermaydi, lekin istalgan jamiyat jamoa hisoblanadi"
     },
     {
-        "savol": "6. O'zbekiston Respublikasi Prezidentining vakolat muddati necha yil etib belgilangan?",
-        "variantlar": ["A) 4 yil", "B) 5 yil", "C) 6 yil", "D) 7 yil"],
-        "togri": "D) 7 yil"
+        "savol": "6. Davlatning kelib chiqishiga doir «irrigatsiya nazariyasi»ning asosiy g‘oyasi va namoyandasi kim?",
+        "variantlar": [
+            "A) Foma Akvinskiy — davlat ilohiy iroda bilan vujudga kelgan",
+            "B) K. Vitfogel — Sharqda yirik sug'orish inshootlarini qurish va boshqarish zarurati davlatni keltirib chiqargan",
+            "C) L. Petrajitskiy — davlat insonlarning psixik ehtiyojlari mahsuli",
+            "D) R. Filmer — davlat oilaning kengayishidan kelib chiqqan"
+        ],
+        "togri": "B) K. Vitfogel — Sharqda yirik sug'orish inshootlarini qurish va boshqarish zarurati davlatni keltirib chiqargan"
     },
     {
-        "savol": "7. Fuqaro ushlanganida unga huquqlari va ushlab turilish asoslari qachon tushuntirilishi shart?",
-        "variantlar": ["A) 24 soat ichida", "B) Advokat kelganidan keyin", "C) Dastlabki ushlangan vaqtning o'zida", "D) Sud majlisida"],
-        "togri": "C) Dastlabki ushlangan vaqtning o'zida"
+        "savol": "7. Quyidagilardan qaysi biri davlatning «tashqi funksiyalari» qatoriga kirmaydi?",
+        "variantlar": [
+            "A) Diplomatik munosabatlar o'rnatish",
+            "B) Xalqaro savdoni rivojlantirish",
+            "C) Mamlakat mudofaasini ta'minlash",
+            "D) Ekologiyani asrash va huquqiy tartibotni saqlash"
+        ],
+        "togri": "D) Ekologiyani asrash va huquqiy tartibotni saqlash"
     },
     {
-        "savol": "8. Yangi Mehnat kodeksiga ko'ra ish vaqtining normal muddati haftasiga necha soatdan oshmasligi kerak?",
-        "variantlar": ["A) 36 soat", "B) 40 soat", "C) 42 soat", "D) 48 soat"],
-        "togri": "B) 40 soat"
+        "savol": "8. Noan'anaviy monarxiya boshqaruv shakliga ega bo‘lgan va qiroli 5 yilga saylanadigan davlat qaysi?",
+        "variantlar": [
+            "A) Qatar",
+            "B) Vatikan",
+            "C) Malayziya",
+            "D) Norvegiya"
+        ],
+        "togri": "C) Malayziya"
     },
     {
-        "savol": "9. Xodimlarga beriladigan har yilgi asosiy mehnat ta'tilining eng kam muddati necha kalendar kunni tashkil etadi?",
-        "variantlar": ["A) 15 kun", "B) 18 kun", "C) 21 kun", "D) 24 kun"],
-        "togri": "C) 21 kun"
+        "savol": "9. Quyidagi davlatlardan qaysi biri boshqaruv shakliga ko‘ra «aralash respublika», tuzilish shakliga ko‘ra «unitar» davlat hisoblanadi?",
+        "variantlar": [
+            "A) Germaniya",
+            "B) Fransiya",
+            "C) AQSH",
+            "D) Shveysariya"
+        ],
+        "togri": "B) Fransiya"
     },
     {
-        "savol": "10. O'zbekistonda umumiy qoida bo'yicha ishga qabul qilishga necha yoshdan yo'l qo'yiladi?",
-        "variantlar": ["A) 14 yoshdan", "B) 15 yoshdan", "C) 16 yoshdan", "D) 18 yoshdan"],
-        "togri": "C) 16 yoshdan"
+        "savol": "10. Boshqaruv shakliga ko‘ra «direktoriyali (kollegial) respublika» va tuzilish shakliga ko‘ra «federativ» davlat qaysi?",
+        "variantlar": [
+            "A) Avstriya",
+            "B) Belgiya",
+            "C) Shveysariya",
+            "D) Niderlandiya"
+        ],
+        "togri": "C) Shveysariya"
     },
     {
-        "savol": "11. O'zbekiston Respublikasida nikoh yoshi erkaklar va ayollar uchun necha yosh etib belgilangan?",
-        "variantlar": ["A) 17 yosh", "B) 18 yosh", "C) 19 yosh", "D) 20 yosh"],
-        "togri": "B) 18 yosh"
+        "savol": "11. Quyidagi davlatlardan qaysi biri boshqaruv shakliga ko‘ra «cheklangan monarxiya», tuzilish shakliga ko‘ra «federativ» davlat hisoblanadi?",
+        "variantlar": [
+            "A) Yaponiya va Buyuk Britaniya",
+            "B) Kanada va Avstraliya",
+            "C) Ispaniya va Shvetsiya",
+            "D) Saudiya Arabistoni va Bruney"
+        ],
+        "togri": "B) Kanada va Avstraliya"
     },
     {
-        "savol": "12. Ma'muriy javobgarlikka tortish umumiy qoidaga ko'ra necha yoshdan boshlanadi?",
-        "variantlar": ["A) 14 yoshdan", "B) 16 yoshdan", "C) 18 yoshdan", "D) 21 yoshdan"],
-        "togri": "B) 16 yoshdan"
+        "savol": "12. Quyidagi davlatlardan qaysi biri «teokratik prezidentlik respublikasi» boshqaruv shakliga ega?",
+        "variantlar": [
+            "A) Afg'oniston",
+            "B) Eron",
+            "C) Turkiya",
+            "D) Iroq"
+        ],
+        "togri": "B) Eron"
     },
     {
-        "savol": "13. Jinoyat kodeksiga ko'ra aybsizlik prezumpsiyasi nimani anglatadi?",
-        "variantlar": ["A) Gumon qilinuvchi o'z aybsizligini isbotlashi shart", "B) Sud hukmi qonuniy kuchga kirmaguncha shaxs aybsiz hisoblanadi", "C) Tergovchi aybdor deb topsa, shaxs aybdor bo'ladi", "D) Faqat advokat ishtirokida so'roq qilish"],
-        "togri": "B) Sud hukmi qonuniy kuchga kirmaguncha shaxs aybsiz hisoblanadi"
+        "savol": "13. Davlatlar o‘z suvereniteti va mustaqilligini saqlagan holda birlashgan, yagona hudud va fuqarolikka ega bo‘lmagan ittifoq nima deyiladi?",
+        "variantlar": [
+            "A) Unitar davlat",
+            "B) Federativ davlat",
+            "C) Konfederatsiya",
+            "D) Cheklangan monarxiya"
+        ],
+        "togri": "C) Konfederatsiya"
     },
     {
-        "savol": "14. Oliy Majlis Qonunchilik palatasi deputatlari necha yil muddatga saylanadi?","variantlar": ["A) 4 yil", "B) 5 yil", "C) 6 yil", "D) 7 yil"],
-        "togri": "B) 5 yil"
+        "savol": "14. «Demokratiya» so‘zining lug‘aviy ma'nosi va kelib chiqishi qaysi javobda to‘g‘ri berilgan?",
+        "variantlar": [
+            "A) Lotincha «yagona hokimiyat»",
+            "B) Yunoncha «xalq hokimiyati»",
+            "C) Arabcha «birlashgan jamoa»",
+            "D) Lotincha «umumiy ish»"
+        ],
+        "togri": "B) Yunoncha «xalq hokimiyati»"
     },
     {
-        "savol": "15. O'zbekiston Respublikasining davlat tili qaysi til?",
-        "variantlar": ["A) O'zbek tili", "B) O'zbek va rus tillari", "C) Qoraqalpoq tili", "D) O'zbek va ingliz tillari"],
-        "togri": "A) O'zbek tili",
+        "savol": "15. O‘zbekiston Respublikasi Konstitutsiyasining 1-moddasiga ko‘ra, O‘zbekiston qanday davlat?",
+        "variantlar": [
+            "A) Boshqaruvning prezidentlik shakliga ega federativ davlat",
+            "B) Boshqaruvning respublika shakliga ega bo'lgan suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat",
+            "C) Boshqaruvning parlamentar shakliga ega unitar davlat",
+            "D) Boshqaruvning aralash shakliga ega konfederativ davlat"
+        ],
+        "togri": "B) Boshqaruvning respublika shakliga ega bo'lgan suveren, demokratik, huquqiy, ijtimoiy va dunyoviy davlat"
     },
     {
-        "savol": "16. O'zbekiston Respublikasining davlat madhiyasi qachon qabul qilingan?",
-        "variantlar": ["A) 1991-yil 18-noyabr", "B) 1992-yil 2-iyul", "C) 1992-yil 10-dekabr", "D) 1993-yil 29-dekabr"],
-        "togri": "C) 1992-yil 10-dekabr"
+        "savol": "16. Konstitutsiyaning 10-moddasiga binoan, O‘zbekiston xalqi nomidan kimlar ish olib borishi mumkin?",
+        "variantlar": [
+            "A) Faqat O'zbekiston Respublikasi Vazirlar Mahkamasi va Oliy sudi",
+            "B) Faqat u saylagan O'zbekiston Respublikasi Oliy Majlisi va Prezidenti",
+            "C) Barcha siyosiy partiyalar va jamoat birlashmalari",
+            "D) Mahalliy hokimliklar va fuqarolarning o'zini o'zi boshqarish organlari"
+        ],
+        "togri": "B) Faqat u saylagan O'zbekiston Respublikasi Oliy Majlisi va Prezidenti"
     },
     {
-        "savol": "17. Yangi tahrirdagi Konstitutsiyaga ko'ra O'zbekistonda advokatura faoliyatiga alohida bob ajratilganmi?",
-        "variantlar": ["A) Ha, XXIV bob Advokaturaga bag'ishlangan", "B) Yo'q, faqat sud tizimi tarkibida", "C) Faqat qonunlarda ko'rsatilgan", "D) Vaqtinchalik kiritilgan"],
-        "togri": "A) Ha, XXIV bob Advokaturaga bag'ishlangan"
+        "savol": "17. O‘zbekiston Respublikasining xalqaro shartnomasida O‘zbekiston qonunida nazarda tutilganidan boshqacha qoidalar belgilangan bo‘lsa, qanday yo‘l tutiladi (15-modda)?",
+        "variantlar": [
+            "A) O'zbekiston Respublikasi qonuni qoidalari qo'llaniladi",
+            "B) Xalqaro shartnoma bekor qilinadi",
+            "C) O'zbekiston Respublikasining xalqaro shartnomasi qoidalari qo'llaniladi",
+            "D) Umumxalq referendumi o'tkaziladi"
+        ],
+        "togri": "C) O'zbekiston Respublikasining xalqaro shartnomasi qoidalari qo'llaniladi"
+        },
+    {
+        "savol": "18. Inson bilan davlat organlarining o‘zaro munosabatlarida yuzaga keladigan qonunchilikdagi barcha ziddiyatlar va noaniqliklar kimning foydasiga talqin etiladi (20-modda)?",
+        "variantlar": [
+            "A) Davlat organi foydasiga",
+            "B) Inson foydasiga",
+            "C) Sud qaroriga ko'ra davlat byudjeti foydasiga",
+            "D) Mansabdor shaxs foydasiga"
+        ],
+        "togri": "B) Inson foydasiga"
     },
     {
-        "savol": "18. O'zbekiston Respublikasida fuqarolarning saylov huquqi necha yoshdan boshlanadi?",
-        "variantlar": ["A) 16 yoshdan", "B) 18 yoshdan", "C) 21 yoshdan", "D) 25 yoshdan"],
-        "togri": "B) 18 yoshdan"
+        "savol": "19. Konstitutsiyaning 21-moddasiga ko‘ra, insonning huquq va erkinliklari qanday hollarda cheklanishi mumkin?",
+        "variantlar": [
+            "A) Mansabdor shaxslarning og'zaki buyrug'i bilan istalgan vaqtda",
+            "B) Faqat qonunga muvofiq va konstitutsiyaviy tuzumni, aholining sog'lig'ini, ijtimoiy axloqni, boshqa shaxslarning huquqlarini himoya qilish, jamoat xavfsizligi va tartibini ta'minlash maqsadida",
+            "C) Faqat favqulodda holat e'lon qilinganda cheklanmasdan",
+            "D) Hech qanday holatda va hech qanday maqsadda cheklanishi mumkin emas"
+        ],
+        "togri": "B) Faqat qonunga muvofiq va konstitutsiyaviy tuzumni, aholining sog'lig'ini, ijtimoiy axloqni, boshqa shaxslarning huquqlarini himoya qilish, jamoat xavfsizligi va tartibini ta'minlash maqsadida"
     },
     {
-        "savol": "19. O'zbekiston Respublikasi Oliy Majlisi Qonunchilik palatasi necha nafar deputatdan iborat?",
-        "variantlar": ["A) 100 nafar", "B) 120 nafar", "C) 150 nafar", "D) 250 nafar"],
-        "togri": "C) 150 nafar"
-    },
-    {
-        "savol": "20. Konstitutsiyaga ko'ra O'zbekistonda o'qituvchining maqomi qanday mustahkamlangan?",
-        "variantlar": ["A) Davlat o'qituvchilarning sha'ni va qadr-qimmatini himoya qiladi", "B) Faqat mehnat shartnomasi bilan tartibga solinadi", "C) Mahalliy hokimliklar ixtiyorida", "D) Konstitutsiyada ko'rsatilmagan"],
-        "togri": "A) Davlat o'qituvchilarning sha'ni va qadr-qimmatini himoya qiladi"
-    },
-    {
-        "savol": "21. Mehnat kodeksiga ko'ra dastlabki sinov muddati umumiy qoida bo'yicha necha oydan oshmasligi kerak?",
-        "variantlar": ["A) 1 oydan", "B) 2 oydan", "C) 3 oydan", "D) 6 oydan"],
-        "togri": "C) 3 oydan"
-    },
-    {
-        "savol": "22. Qaysi toifadagi shaxslar ishga qabul qilinganda dastlabki sinov belgilanmaydi?",
-        "variantlar": ["A) Homilador ayollar va 3 yoshga to'lmagan bolasi bor ayollar", "B) Barcha oliy ma'lumotli xodimlar", "C) 30 yoshdan oshgan fuqarolar", "D) Xususiy sektorga kiruvchilar"],
-        "togri": "A) Homilador ayollar va 3 yoshga to'lmagan bolasi bor ayollar"
-    },
-    {
-        "savol": "23. Xodim o'z tashabbusi bilan mehnat shartnomasini bekor qilish uchun ish beruvchini kamida necha kun oldin yozma ravishda ogohlantirishi shart?",
-        "variantlar": ["A) 3 kun oldin", "B) 7 kun oldin", "C) 14 kun (2 hafta) oldin", "D) 1 oy oldin"],
-        "togri": "C) 14 kun (2 hafta) oldin"
-    },
-    {
-        "savol": "24. Tungi vaqtdagi ish deb qaysi vaqt oralig'idagi ish hisoblanadi?",
-        "variantlar": ["A) Soat 20:00 dan 06:00 gacha", "B) Soat 22:00 dan 06:00 gacha", "C) Soat 23:00 dan 07:00 gacha", "D) Soat 00:00 dan 08:00 gacha"],
-        "togri": "B) Soat 22:00 dan 06:00 gacha"
-    },
-    {
-        "savol": "25. O'zbekistonda 16 yoshdan 18 yoshgacha bo'lgan xodimlar uchun ish vaqtining muddati haftasiga necha soatdan oshmasligi kerak?",
-        "variantlar": ["A) 24 soatdan", "B) 30 soatdan", "C) 36 soatdan", "D) 40 soatdan"],
-        "togri": "C) 36 soatdan"
-    },
-    {
-        "savol": "26. Oila kodeksiga ko'ra nikoh qayerda tuziladi?",
-        "variantlar": ["A) Faqat mahalla fuqarolar yig'inida", "B) Fuqarolik holati dalolatnomalarini yozish (FHDYO) organlarida", "C) Notarial idoralarda", "D) Sud binosida"],
-        "togri": "B) Fuqarolik holati dalolatnomalarini yozish (FHDYO) organlarida"
-    },
-    {
-        "savol": "27. Nikoh tuzish uchun ariza berilgan kundan boshlab qancha vaqt o'tgach nikoh qayd etiladi?",
-        "variantlar": ["A) 10 kun o'tgach", "B) 15 kun o'tgach", "C) 1 oy o'tgach", "D) 3 oy o'tgach"],
-        "togri": "C) 1 oy o'tgach"
-    },
-    {
-        "savol": "28. Er va xotinning nikoh davomida orttirgan mol-mulki qanday mulk hisoblanadi?",
-    "variantlar": ["A) Faqat erning mulki", "B) Kimning nomiga rasmiylashtirilgan bo'lsa, o'shaning mulki", "C) Ularning birgalikdagi umumiy mulki", "D) Davlat mulki"],
-        "togri": "C) Ularning birgalikdagi umumiy mulki"
-    },
-    {
-        "savol": "29. Voyaga yetmagan bir nafar bola uchun ota-onadan undiriladigan aliment miqdori ish haqining qancha qismini tashkil etadi?",
-        "variantlar": ["A) To'rtdan bir (25%) qismini", "B) Uchdan bir (33%) qismini", "C) Yarmini (50%)", "D) O'ndan bir (10%) qismini"],
-        "togri": "A) To'rtdan bir (25%) qismini"
-    },
-    {
-        "savol": "30. Jinoyat kodeksiga ko'ra og'irligi jihatidan jinoyatlar necha turga bo'linadi?",
-        "variantlar": ["A) 2 turga", "B) 3 turga", "C) 4 turga", "D) 5 turga"],
-        "togri": "C) 4 turga"
-    },
-    {
-        "savol": "31. Zaruriy mudofaa holatida sodir etilgan harakat jinoyat hisoblanadimi?",
-        "variantlar": ["A) Ha, har doim jinoyat hisoblanadi", "B) Yo'q, qilmishning jinoiyligini istisno qiluvchi holat hisoblanadi", "C) Faqat ma'muriy jarima solinadi", "D) Sudya xohishiga bog'liq"],
-        "togri": "B) Yo'q, qilmishning jinoiyligini istisno qiluvchi holat hisoblanadi"
-    },
-    {
-        "savol": "32. Ma'muriy jazo choralaridan biri bo'lgan ma'muriy qamoqqa olish umumiy qoidaga ko'ra necha sutkagacha muddatga qo'llaniladi?",
-        "variantlar": ["A) 3 sutkadan 15 sutkagacha", "B) 1 sutkadan 5 sutkagacha", "C) 10 sutkadan 30 sutkagacha", "D) 60 sutkagacha"],
-        "togri": "A) 3 sutkadan 15 sutkagacha"
-    },
-    {
-        "savol": "33. Fuqarolik kodeksiga ko'ra fuqarolarning to'liq muomala layoqati necha yoshdan boshlanadi?",
-        "variantlar": ["A) 14 yoshdan", "B) 16 yoshdan", "C) 18 yoshdan", "D) 21 yoshdan"],
-        "togri": "C) 18 yoshdan"
-    },
-    {
-        "savol": "34. Vasiyatnoma qanday shaklda tuzilishi va tasdiqlanishi shart?",
-        "variantlar": ["A) Og'zaki ravishda guvohlar oldida", "B) Yozma shaklda tuzilib, notarial tartibda tasdiqlanishi shart", "C) Faqat video yozuv orqali", "D) Telefon xabari orqali"],
-        "togri": "B) Yozma shaklda tuzilib, notarial tartibda tasdiqlanishi shart"
-    },
-    {
-        "savol": "35. Iste'molchi maqbul sifatli nooziq-ovqat tovarini (masalan, kiyim-kechakni) sotib olingan kundan boshlab necha kun ichida almashtirib olishga haqli?",
-        "variantlar": ["A) 3 kun ichida", "B) 7 kun ichida", "C) 10 kun ichida", "D) 30 kun ichida"],
-        "togri": "C) 10 kun ichida"
+        "savol": "20. Davlatning maqsad va funksiyalarini shakllantirish bo‘yicha «SMART» texnologiyasidagi «A» («attainable») harfi nimani anglatadi?",
+        "variantlar": [
+            "A) Aniq",
+            "B) O'lchovli",
+            "C) Erishsa bo'ladigan",
+            "D) Vaqt bilan o'lchanadigan"
+        ],
+        "togri": "C) Erishsa bo'ladigan"
     }
 ]
 #ADMIN_ID = 8311257762 # <--- O'ZINGIZNING TELEGRAM ID RAQAMINGIZNI YOZING
