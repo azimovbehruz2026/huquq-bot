@@ -559,19 +559,18 @@ def asosiy_handler(message):
                 parse_mode="Markdown"
             )
         else:
-            bot.send_message(
-                message.chat.id,
+            matn_premium = (
                 "💎 PREMIUM OBUNA IMKONIYATLARI:\n\n"
-                "✅ Milliy sertifikat dasturi asosidagi barcha mavzular bo'yicha yopiq testlar\n"
-                "✅ Konstitutsiya va kodekslarning to'liq moddalar bazasi\n"
-                "✅ Kunlik cheksiz test ishlash va reytingda yuqori o'rinlar\n"
+                "✅ Barcha mavzular bo'yicha yopiq testlar\n"
+                "✅ Konstitutsiya va kodekslarning to'liq bazasi\n"
+                "✅ Kunlik cheksiz test ishlash imkoniyati\n"
                 "✅ Admin tomonidan tezkor qo'llab-quvvatlash\n\n"
                 "💳 Obuna narxi: oyiga 29 000 so'm\n"
-                "📥 To'lov uchun karta (nusxalash uchun ustiga bosing):\n"
-                chr(96) + "5614681229045640" + chr(96) + " (Azimov Behruz)\n\n"
-                "📸 To'lovni amalga oshirgach, chek rasmini (skrinshotini) shu yerga yuboring — admin 5 daqiqa ichida obunangizni faollashtiradi!",
-                parse_mode="Markdown"
+                "📥 To'lov uchun karta (ustiga bosing):\n"
+                + chr(96) + "5614681229045640" + chr(96) + " (Azimov Behruz)\n\n"
+                "📸 To'lov qilgach, chek rasmini shu yerga yuboring!"
             )
+            bot.send_message(message.chat.id, matn_premium, parse_mode="Markdown")
     elif "taklif qilish" in matn:
         bot_username = bot.get_me().username
         slesh = chr(47)
