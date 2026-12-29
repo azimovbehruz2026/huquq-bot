@@ -562,7 +562,7 @@ def asosiy_handler(message):
             "To'lov qilganingizdan so'ng, chek rasmini shu yerga yuboring:",
             parse_mode="Markdown"
         )
-   elif "taklif qilish" in matn:
+    elif "taklif qilish" in matn:
         bot_username = bot.get_me().username
         slesh = chr(47)
         havola = "https:" + slesh + slesh + "t.me" + slesh + str(bot_username) + "?start=" + str(user_id)
