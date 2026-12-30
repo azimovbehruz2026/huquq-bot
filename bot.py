@@ -722,7 +722,7 @@ def admin_tugmalari(message):
 
 @bot.message_handler(func=lambda m: m.chat.id == ADMIN_ID and ADMIN_ID in admin_holati)
 def admin_amalini_bajarish(message):
-    if message.text == "⬅️ Asosiy menyu":
+    if message.text in ["📚 Huquqiy testlar", "🎯 Kunlik viktorina", "📖 Qonunchilik", "📊 Natijalarim", "🏆 Reyting", "🤝 Do'stlarni taklif qilish", "💎 Premium obuna", "⬅️ Asosiy menyu"]:
         del admin_holati[ADMIN_ID]
         bot.send_message(message.chat.id, "🏠 Asosiy menyu:", reply_markup=asosiy_menyu())
         return
