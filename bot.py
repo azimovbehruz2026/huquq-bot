@@ -617,26 +617,28 @@ def asosiy_handler(message):
             bot.send_message(message.chat.id, matn_premium, parse_mode="Markdown")
     elif "taklif qilish" in matn:
         bot_username = bot.get_me().username
-        slesh = chr(47)
-        havola = "https:" + slesh + slesh + "t.me" + slesh + str(bot_username) + "?start=" + str(user_id)
+        s = chr(47)
+        havola = "https:" + s + s + "t" + ".me" + s + str(bot_username) + "?start=" + str(user_id)
         user_data = foydalanuvchilar_balli.get(user_id, {})
         taklif = user_data.get("takliflar", 0) if isinstance(user_data, dict) else 0
 
-        ulashish_matni = urllib.parse.quote(
-            "Huquq fanidan Milliy sertifikat va OTM imtihonlariga tayyorlanayapsizmi? "
-            "Testlar ishlang, Konstitutsiya moddalarini o'rganing va reytingda bellashing!"
+        ulashish_matni = (
+            "Huquq%20fanidan%20Milliy%20sertifikat%20va%20OTM%20imtihonlariga%20tayyorlanayapsizmi%3F%0A"
+            "Testlar%20ishlang%2C%20Konstitutsiya%20moddalarini%20o%27rganing%20va%20reytingda%20bellashing%21"
         )
-        share_url = "https:" + slesh + slesh + "t.me" + slesh + "share" + slesh + "url?url=" + havola + "&text=" + ulashish_matni
+        share_url = "https:" + s + s + "t" + ".me" + s + "share" + s + "url?url=" + havola + "&text=" + ulashish_matni
 
         markup = types.InlineKeyboardMarkup()
         markup.add(types.InlineKeyboardButton("📤 Do'stlarga ulashish", url=share_url))
 
         bot.send_message(
             message.chat.id,
-            f"🤝 Do'stlarni taklif qilish dasturi\n\n"
-            f"Har bir taklif qilingan do'stingiz uchun sizga +15 ball beriladi!\n\n"
-            f"👥 Siz taklif qilganlar: {taklif} nafar\n"
-            f"🔗 Shaxsiy havolangiz:\n{havola}",
+            f"🤝 DO'STLARNI TAKLIF QILISH TIZIMI\n\n"
+            f"Har bir taklif qilgan do'stingiz uchun +15 ball beriladi!\n"
+            f"👥 Siz taklif qilgan do'stlar: {taklif} nafar\n\n"
+            f"🔗 Sizning shaxsiy havolangiz (nusxalash uchun ustiga bosing):\n"
+            f"{havola}\n\n"
+            f"Yoki quyidagi tugma orqali to'g'ridan-to'g'ri do'stlaringizga yuboring:",
             parse_mode="Markdown",
             reply_markup=markup
         )
