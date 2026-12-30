@@ -318,7 +318,7 @@ def asosiy_menyu():
 
 @bot.message_handler(commands=['start'])
 def start(message):
-user_id = message.from_user.id
+    user_id = message.from_user.id
     qismlar = message.text.split()
 
     if not foydalanuvchilar_balli:
