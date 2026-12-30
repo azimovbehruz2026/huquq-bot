@@ -622,6 +622,8 @@ def asosiy_handler(message):
                 "📸 To'lov qilgach, chek rasmini shu yerga yuboring!"
             )
             bot.send_message(message.chat.id, matn_premium, parse_mode="Markdown")
+    elif "kunlik viktorina" in matn:
+        kunlik_viktorina_boshlash(message)        
     elif "taklif qilish" in matn:
         bot_username = bot.get_me().username
         s = chr(47)
