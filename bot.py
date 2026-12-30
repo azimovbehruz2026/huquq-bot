@@ -412,7 +412,8 @@ def asosiy_handler(message):
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
         markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
         bot.send_message(message.chat.id, "✍️ Barcha obunachilarga yuboriladigan xabar matnini yozing:", reply_markup=markup)
-
+    elif matn == "Kunlik viktorina":
+        kunlik_viktorina_boshlash(message)
     elif matn == "Huquqiy testlar":
         markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
         markup.add(types.KeyboardButton("📘 1-kun: Shaxs, jamiyat va davlat"))
