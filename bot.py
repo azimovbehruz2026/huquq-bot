@@ -8,29 +8,72 @@ bot = telebot.TeleBot(TOKEN)
 import json
 import os
 import random
+import gspread
+from oauth2client.service_account import ServiceAccountCredentials
 foydalanuvchi_testlari = {}
+foydalanuvchilar_balli = {}
+premium_users = set()
 admin_holati = {}
-
-BAZA_FAYL = "baza.json"
+def google_jadval_olish():
+    try:
+        creds_json = os.environ.get("GOOGLE_CREDENTIALS")
+        if not creds_json:
+            return None
+        creds_dict = json.loads(creds_json)
+        s = chr(47)
+        scope = [
+           "https:" + s + s + "spreadsheets" + ".google.com" + s + "feeds",
+            "https:" + s + s + "www" + ".googleapis.com" + s + "auth" + s + "drive" 
+        ]
+        creds = ServiceAccountCredentials.from_json_keyfile_dict(creds_dict, scope)
+        client = gspread.authorize(creds)
+        return client.open("HuquqBotBaza").sheet1
+    except Exception as e:
+        print("Google Sheets ulanish xatosi:", e)
+        return None
 
 def bazani_yuklash():
-    if os.path.exists(BAZA_FAYL):
-        with open(BAZA_FAYL, "r", encoding="utf-8") as f:
-            data = json.load(f)
-            ballar = {int(k): v for k, v in data.get("ballar", {}).items()}
-            premium = set(data.get("premium", []))
-            return ballar, premium
-    return {}, set()
+    global foydalanuvchilar_balli, premium_users
+    sheet = google_jadval_olish()
+    if sheet:
+        try:
+            qatorlar = sheet.get_all_records()
+            for q in qatorlar:
+                uid = int(q["user_id"])
+                foydalanuvchilar_balli[uid] = {
+                    "ism": str(q["ism"]),
+                    "ball": int(q["ball"]),
+                    "takliflar": int(q["takliflar"])
+                }
+                if str(q["premium"]).lower() in ["true", "1", "ha"]:
+                    premium_users.add(uid)
+            return
+        except Exception as e:
+            print("Google Sheets o'qish xatosi:", e)
+
+    if os.path.exists("baza.json"):
+        with open("baza.json", "r", encoding="utf-8") as f:
+            malumot = json.load(f)
+            foydalanuvchilar_balli = {int(k): v for k, v in malumot.get("ballar", {}).items()}
+            premium_users = set(malumot.get("premium", []))
 
 def bazani_saqlash():
-    with open(BAZA_FAYL, "w", encoding="utf-8") as f:
-        json.dump({
-            "ballar": foydalanuvchilar_balli,
-            "premium": list(premium_users)
-        }, f, ensure_ascii=False, indent=4)
+    with open("baza.json", "w", encoding="utf-8") as f:
+        json.dump({"ballar": foydalanuvchilar_balli, "premium": list(premium_users)}, f, ensure_ascii=False, indent=4)
 
-foydalanuvchilar_balli, premium_users = bazani_yuklash()
+    sheet = google_jadval_olish()
+    if sheet:
+        try:
+            yangi_qatorlar = [["user_id", "ism", "ball", "takliflar", "premium"]]
+            for uid, info in foydalanuvchilar_balli.items():
+                is_prem = "HA" if uid in premium_users else "YO'Q"
+                yangi_qatorlar.append([uid, info.get("ism", "Foydalanuvchi"), info.get("ball", 0), info.get("takliflar", 0), is_prem])
+            sheet.clear()
+            sheet.update("A1", yangi_qatorlar)
+        except Exception as e:
+            print("Google Sheets yozish xatosi:", e)
 
+bazani_yuklash()
 # Test savollari bazasi
 testlar = [
     {
