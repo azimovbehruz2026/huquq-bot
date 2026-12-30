@@ -9,6 +9,7 @@ import json
 import os
 import random
 import gspread
+import time
 from oauth2client.service_account import ServiceAccountCredentials
 foydalanuvchi_testlari = {}
 foydalanuvchilar_balli = {}
@@ -304,12 +305,15 @@ konstitutsiya_moddalari = {
 # Foydalanuvchi qaysi savolda turganini bilish uchun
 joriy_savol = {}
 admin_holati = {}
+viktorina_sana = {}
+viktorina_holati = {}
 
 def asosiy_menyu():
     markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    markup.add(types.KeyboardButton("Huquqiy testlar"), types.KeyboardButton("Qonunchilik"))
-    markup.add(types.KeyboardButton("Natijalarim"), types.KeyboardButton("Reyting"))
-    markup.add(types.KeyboardButton("🤝 Do'stlarni taklif qilish"), types.KeyboardButton("Premium obuna"))
+    markup.add(types.KeyboardButton("📚 Huquqiy testlar"), types.KeyboardButton("🎯 Kunlik viktorina"))
+    markup.add(types.KeyboardButton("📖 Qonunchilik"), types.KeyboardButton("📊 Natijalarim"))
+    markup.add(types.KeyboardButton("🏆 Reyting"), types.KeyboardButton("🤝 Do'stlarni taklif qilish"))
+    markup.add(types.KeyboardButton("💎 Premium obuna"))
     return markup
 
 @bot.message_handler(commands=['start'])
@@ -789,6 +793,95 @@ def run_server():
     port = int(os.environ.get("PORT", 8080))
     server = HTTPServer(("0.0.0.0", port), SimpleHandler)
     server.serve_forever()
+@bot.message_handler(func=lambda m: m.text == "🎯 Kunlik viktorina")
+def kunlik_viktorina_boshlash(message):
+    user_id = message.from_user.id
+    bugun = time.strftime("%Y-%m-%d")
 
+    if viktorina_sana.get(user_id) == bugun:
+        bot.send_message(
+            message.chat.id,
+            "⏳ Siz bugungi Kunlik viktorinada qatnashib bo'ldingiz!\n\n"
+            "Yangi 5 ta savol va +50 bonus ball imkoniyati ertaga ochiladi. Hozircha oddiy 📚 Huquqiy testlar bo'limida mashq qilishingiz mumkin.",
+            parse_mode="Markdown"
+        )
+        return
+
+    tanlangan = random.sample(testlar_bazasi, min(5, len(testlar_bazasi)))
+    viktorina_holati[user_id] = {"savollar": tanlangan, "indeks": 0, "togri": 0}
+    viktorina_sana[user_id] = bugun
+    viktorina_savol_yuborish(message.chat.id, user_id)
+
+def viktorina_savol_yuborish(chat_id, user_id):
+    holat = viktorina_holati.get(user_id)
+    if not holat:
+        return
+    idx = holat["indeks"]
+    if idx >= len(holat["savollar"]):
+        togri = holat["togri"]
+        asosiy_ball = togri * 10
+        bonus = 50 if togri == len(holat["savollar"]) else 0
+        jami = asosiy_ball + bonus
+
+        if user_id in foydalanuvchilar_balli:
+            foydalanuvchilar_balli[user_id]["ball"] += jami
+            bazani_saqlash()
+
+        del viktorina_holati[user_id]
+        xabar = (
+            f"🏁 KUNLIK VIKTORINA YAKUNLANDI!\n\n"
+            f"✅ To'g'ri javoblar: {togri} / {len(holat['savollar'])}\n"
+            f"💰 Asosiy ball: +{asosiy_ball} ball\n"
+        )
+        if bonus > 0:
+            xabar += f"🎉 SUPER BONUS (100% natija): +{bonus} ball\n"
+        xabar += f"\n🏆 Jami qo'shildi: +{jami} ball"
+        bot.send_message(chat_id, xabar, parse_mode="Markdown")
+        return
+
+    savol = holat["savollar"][idx]
+    markup = types.InlineKeyboardMarkup(row_width=1)
+    for i, variant in enumerate(savol["variantlar"]):
+        markup.add(types.InlineKeyboardButton(variant, callback_data=f"vik_{idx}_{i}"))
+
+    bot.send_message(
+        chat_id,
+        f"🎯 KUNLIK VIKTORINA ({idx + 1}/{len(holat['savollar'])})\n\n❓ {savol['savol']}",
+        parse_mode="Markdown",
+        reply_markup=markup
+    )
+
+@bot.callback_query_handler(func=lambda call: call.data.startswith("vik_"))
+def viktorina_javob(call):
+    user_id = call.from_user.id
+    holat = viktorina_holati.get(user_id)
+    if not holat:
+        bot.answer_callback_query(call.id, "Bu viktorina yakunlangan.")
+        return
+
+    qismlar = call.data.split("_")
+    idx = int(qismlar[1])
+    tanlov = int(qismlar[2])
+
+    if idx != holat["indeks"]:
+        bot.answer_callback_query(call.id, "Bu savolga javob berilgan.")
+        return
+
+    savol = holat["savollar"][idx]
+    togri_idx = savol["togri"]
+    if tanlov == togri_idx:
+        holat["togri"] += 1
+        natija_matn = "✅ To'g'ri! (+10 ball)"
+    else:
+        natija_matn = f"❌ Noto'g'ri! To'g'ri javob: {savol['variantlar'][togri_idx]}"
+
+    bot.edit_message_text(
+        f"🎯 Savol {idx + 1}: {savol['savol']}\n\n{natija_matn}",
+        call.message.chat.id,
+        call.message.message_id,
+        parse_mode="Markdown"
+    )
+    holat["indeks"] += 1
+    viktorina_savol_yuborish(call.message.chat.id, user_id)
 Thread(target=run_server).start()
 bot.infinity_polling(timeout=10,long_polling_timeout=5)
