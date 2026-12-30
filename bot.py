@@ -314,12 +314,15 @@ def asosiy_menyu():
 
 @bot.message_handler(commands=['start'])
 def start(message):
-    user_id = message.from_user.id
+user_id = message.from_user.id
     qismlar = message.text.split()
+
+    if not foydalanuvchilar_balli:
+        bazani_yuklash()
 
     if user_id not in foydalanuvchilar_balli:
         foydalanuvchilar_balli[user_id] = {
-            "ism": message.from_user.first_name,
+            "ism": message.from_user.first_name or "Foydalanuvchi",
             "ball": 0,
             "takliflar": 0
         }
