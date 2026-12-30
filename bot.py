@@ -809,7 +809,7 @@ def kunlik_viktorina_boshlash(message):
         )
         return
 
-    tanlangan = random.sample(testlar_bazasi, min(5, len(testlar_bazasi)))
+    tanlangan = random.sample(testlar, min(5, len(testlar)))
     viktorina_holati[user_id] = {"savollar": tanlangan, "indeks": 0, "togri": 0}
     viktorina_sana[user_id] = bugun
     viktorina_savol_yuborish(message.chat.id, user_id)
@@ -870,12 +870,14 @@ def viktorina_javob(call):
         return
 
     savol = holat["savollar"][idx]
-    togri_idx = savol["togri"]
-    if tanlov == togri_idx:
+    tanlangan_matn = savol["variantlar"][tanlov]
+    togri_matn = savol["togri"]
+
+    if tanlangan_matn == togri_matn:
         holat["togri"] += 1
         natija_matn = "✅ To'g'ri! (+10 ball)"
     else:
-        natija_matn = f"❌ Noto'g'ri! To'g'ri javob: {savol['variantlar'][togri_idx]}"
+        natija_matn = f"❌ Noto'g'ri! To'g'ri javob: {togri_matn}"
 
     bot.edit_message_text(
         f"🎯 Savol {idx + 1}: {savol['savol']}\n\n{natija_matn}",
