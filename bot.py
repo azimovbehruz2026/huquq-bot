@@ -340,7 +340,7 @@ def start(message):
                         taklif_qilgan_id,
                         f"🎉 Tabriklaymiz! Sizning havolangiz orqali {message.from_user.first_name} botga qo'shildi va sizga +15 ball berildi!"
                     )
-                except:
+                except Exception:
                     pass
         bazani_saqlash()
 
@@ -351,13 +351,19 @@ def start(message):
     )
 
 @bot.message_handler(commands=['admin'])
-def admin_panel(message):
-    if message.from_user.id != ADMIN_ID:
-        return
-    markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-    markup.add(types.KeyboardButton("📊 Statistika"), types.KeyboardButton("📢 Barchaga xabar yuborish"))
-    markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
-    bot.send_message(message.chat.id, "👨‍💻 Admin panelga xush kelibsiz:", reply_markup=markup)
+def admin_panel_ochish(message):
+    if message.chat.id == ADMIN_ID:
+        admin_holati.pop(ADMIN_ID, None)
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        markup.add(types.KeyboardButton("📊 Statistika"), types.KeyboardButton("📢 Hammaga xabar yuborish"))
+        markup.add(types.KeyboardButton("💎 Premium berish"), types.KeyboardButton("💰 Ball qo'shish"))
+        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
+        bot.send_message(
+            message.chat.id,
+            "⚙️ Admin boshqaruv paneliga xush kelibsiz!\n\nKerakli bo'limni tanlang:",
+            parse_mode="Markdown",
+            reply_markup=markup
+        )
 
 def savol_yuborish(chat_id, user_id):
     holat = foydalanuvchi_testlari.get(user_id)
@@ -376,427 +382,6 @@ def savol_yuborish(chat_id, user_id):
             reply_markup=markup
         )
 
-@bot.message_handler(content_types=['text'])
-def asosiy_handler(message):
-    user_id = message.from_user.id
-    matn = message.text
-
-    if user_id not in foydalanuvchilar_balli:
-        foydalanuvchilar_balli[user_id] = {"ism": message.from_user.first_name, "ball": 0, "takliflar": 0}
-
-    if user_id == ADMIN_ID and admin_holati.get(user_id) == "xabar_kutish":
-        admin_holati[user_id] = None
-        if matn == "⬅️ Asosiy menyu":
-            bot.send_message(message.chat.id, "Xabar yuborish bekor qilindi.", reply_markup=asosiy_menyu())
-            return
-        yuborildi = 0
-        for uid in list(foydalanuvchilar_balli.keys()):
-            try:
-                bot.send_message(uid, matn)
-                yuborildi += 1
-            except:
-                pass
-        bot.send_message(message.chat.id, f"✅ Xabar {yuborildi} ta foydalanuvchiga muvaffaqiyatli yuborildi!", reply_markup=asosiy_menyu())
-        return
-
-    if matn == "⬅️ Asosiy menyu":
-        admin_holati[user_id] = None
-        bot.send_message(message.chat.id, "Asosiy menyu:", reply_markup=asosiy_menyu())
-
-    elif matn == "📊 Statistika" and user_id == ADMIN_ID:
-        jami = len(foydalanuvchilar_balli)
-        bot.send_message(message.chat.id, f"👥 Botdagi jami obunachilar soni: {jami} nafar\n📝 Mavjud test savollari: {len(testlar)} ta")
-
-    elif matn == "📢 Barchaga xabar yuborish" and user_id == ADMIN_ID:
-        admin_holati[user_id] = "xabar_kutish"
-        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
-        bot.send_message(message.chat.id, "✍️ Barcha obunachilarga yuboriladigan xabar matnini yozing:", reply_markup=markup)
-    elif matn == "Kunlik viktorina":
-        kunlik_viktorina_boshlash(message)
-    elif matn == "Huquqiy testlar":
-        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-        markup.add(types.KeyboardButton("📘 1-kun: Shaxs, jamiyat va davlat"))
-        markup.add(types.KeyboardButton("🎲 Aralash testlar (10 ta)"))
-        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
-        bot.send_message(
-            message.chat.id,
-            "📚 Huquqiy testlar bo'limi\n\nO'zingizga kerakli yo'nalishni tanlang:",
-            parse_mode="Markdown",
-            reply_markup=markup
-        )
-
-    elif matn in ["📘 1-kun: Shaxs, jamiyat va davlat", "🎲 Aralash testlar (10 ta)"]:
-        tanlangan = random.sample(testlar, len(testlar)) if "1-kun" in matn else random.sample(testlar, min(10, len(testlar)))
-        foydalanuvchi_testlari[user_id] = {
-            "savollar": tanlangan,
-            "indeks": 0,
-            "togri_soni": 0
-        }
-        savol_yuborish(message.chat.id, user_id)
-
-    elif matn.startswith(("A)", "B)", "C)", "D)")):
-        if user_id in foydalanuvchi_testlari:
-            holat = foydalanuvchi_testlari[user_id]
-            indeks = holat["indeks"]
-            savollar_royxati = holat["savollar"]
-
-            if indeks < len(savollar_royxati):
-                togri_javob = savollar_royxati[indeks]["togri"]
-                if matn == togri_javob:
-                    foydalanuvchilar_balli[user_id]["ball"] += 10
-                    holat["togri_soni"] += 1
-                    bazani_saqlash()
-                    bot.send_message(message.chat.id, "✅ To'g'ri! +10 ball qo'shildi.")
-                else:
-                    bot.send_message(message.chat.id, f"❌ Noto'g'ri!\nTo'g'ri javob: {togri_javob}")
-
-                holat["indeks"] += 1
-                if holat["indeks"] < len(savollar_royxati):
-                    savol_yuborish(message.chat.id, user_id)
-                else:
-                    jami = len(savollar_royxati)
-                    togri = holat["togri_soni"]
-                    del foydalanuvchi_testlari[user_id]
-                    bot.send_message(
-                        message.chat.id,
-                        f"🏁 Test yakunlandi!\n\n"
-                        f"📊 Natijangiz: {jami} ta savoldan {togri} tasi to'g'ri\n"
-                        f"💰 Yig'ilgan ball: +{togri * 10} ball\n"
-                        f"🏆 Umumiy ballingiz: {foydalanuvchilar_balli[user_id]['ball']} ball",
-                        parse_mode="Markdown",
-                        reply_markup=asosiy_menyu()
-                    )
-    # 2. QONUNCHILIK
-    elif matn == "Qonunchilik":
-        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-        markup.add(types.KeyboardButton("📘 1-kun: Konstitutsiya (1–21-m)"))
-        markup.add(types.KeyboardButton("📖 Atamalar lug'ati"), types.KeyboardButton("🔍 Modda qidirish"))
-        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
-        bot.send_message(
-            message.chat.id,
-            "⚖️ Qonunchilik to'plami (Milliy sertifikat dasturi)\n\n"
-            "Kerakli bo'limni tanlang yoki istalgan modda raqamini yozib yuboring (masalan: 15):",
-            parse_mode="Markdown",
-            reply_markup=markup
-        )
-
-    elif matn == "📘 1-kun: Konstitutsiya (1–21-m)":
-        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-        markup.add(types.KeyboardButton("I bob (1–6-moddalar)"), types.KeyboardButton("II bob (7–14-moddalar)"))
-        markup.add(types.KeyboardButton("III–IV bob (15–18-moddalar)"), types.KeyboardButton("V bob (19–21-moddalar)"))
-        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
-        bot.send_message(
-            message.chat.id,
-            "📜 O'zbekiston Respublikasi Konstitutsiyasi (1–21-moddalar)\n\n"
-            "• Qabul qilingan: 30.04.2023 (01.05.2023 dan kuchda)\n"
-            "• Tuzilishi: 6 bo'lim, 27 bob, 155 modda\n\n"
-            "Qaysi bob moddalarini o'qimoqchisiz?",
-            parse_mode="Markdown",
-            reply_markup=markup
-        )
-
-    elif matn == "I bob (1–6-moddalar)":
-        javob = "📌 I bob. Davlat suvereniteti (1–6-moddalar):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(1, 7))
-        bot.send_message(message.chat.id, javob, parse_mode="Markdown")
-
-    elif matn == "II bob (7–14-moddalar)":
-        javob = "📌 II bob. Xalq hokimiyatchiligi (7–14-moddalar):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(7, 15))
-        bot.send_message(message.chat.id, javob, parse_mode="Markdown")
-
-    elif matn == "III–IV bob (15–18-moddalar)":
-        javob = "📌 III–IV boblar. Konstitutsiya ustunligi va Tashqi siyosat:\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(15, 19))
-        bot.send_message(message.chat.id, javob, parse_mode="Markdown")
-
-    elif matn == "V bob (19–21-moddalar)":
-        javob = "📌 V bob. Inson huquqlari umumiy qoidalari (19–21-moddalar):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(19, 22))
-        bot.send_message(message.chat.id, javob, parse_mode="Markdown")
-
-    elif matn == "📖 Atamalar lug'ati":
-        bot.send_message(
-            message.chat.id,
-            "📖 1-kun to'plami bo'yicha yuridik atamalar:\n\n"
-            "• Shaxs — huquqiy munosabatlarning alohida ishtirokchisi, inson tushunchasining yuksak ko'rinishi.\n"
-            "• Jamiyat — muayyan hududda yashovchi, o'z ehtiyoj va manfaatlariga ko'ra birlashgan kishilar jamoasi.\n"
-            "• Davlat — muayyan hududda ommaviy hokimiyatni amalga oshiruvchi, suverenitetga ega mustaqil siyosiy tashkilot.\n"
-            "• Konfederatsiya — suvereniteti va mustaqilligini saqlagan holda biror maqsadga erishish uchun birlashgan davlatlar ittifoqi.\n"
-            "• Pluralizm — ijtimoiy hayotda fikrlar turli xilligi.\n"
-            "• SMART — S (aniq), M (o'lchovli), A (erishsa bo'ladigan), R (hayotiy), T (vaqt bilan o'lchanadigan).",
-            parse_mode="Markdown"
-        )
-
-    elif matn == "🔍 Modda qidirish":
-        bot.send_message(
-            message.chat.id,
-            "🔍 Kerakli modda raqamini yozib yuboring (masalan: 10 yoki 20):",
-            parse_mode="Markdown"
-        )
-
-    elif matn.replace("-modda", "").strip().isdigit():
-        modda_raqami = int(matn.replace("-modda", "").strip())
-        if modda_raqami in konstitutsiya_moddalari:
-            bot.send_message(message.chat.id, f"📜 {konstitutsiya_moddalari[modda_raqami]}", parse_mode="Markdown")
-        else:
-            bot.send_message(
-                message.chat.id,
-                f"⏳ {modda_raqami}-modda tez orada keyingi kunlar to'plami bilan bazaga qo'shiladi!\nHozircha 1 dan 21 gacha bo'lgan moddalarni o'qishingiz mumkin.",
-                parse_mode="Markdown"
-            )
-
-    elif matn == "⬅️ Asosiy menyu":
-        bot.send_message(message.chat.id, "🏠 Asosiy menyu:", reply_markup=asosiy_menyu())
-
-    # 3. NATIJALARIM
-    elif matn == "Natijalarim":
-        user_info = foydalanuvchilar_balli.get(user_id, {"ism": message.from_user.first_name, "ball": 0, "takliflar": 0})
-        ball = user_info.get("ball", 0)
-        taklif = user_info.get("takliflar", 0)
-        status = "💎 Premium obuna" if user_id in premium_users else "🆓 Oddiy tarif"
-
-        if ball >= 300:
-            daraja = "🏛 Oliy sudya"
-        elif ball >= 150:
-            daraja = "👔 Advokat"
-        elif ball >= 50:
-            daraja = "⚖️ Yurist maslahatchi"
-        else:
-            daraja = "🎓 Huquqshunos talaba"
-
-        bot.send_message(
-            message.chat.id,
-            f"📊 Shaxsiy kabinet va natijalaringiz:\n\n"
-            f"👤 Ism: {user_info.get('ism', message.from_user.first_name)}\n"
-            f"🎖 Unvoningiz: {daraja}\n"
-            f"💰 To'plagan ballingiz: {ball} ball\n"
-            f"👥 Taklif qilgan do'stlar: {taklif} nafar\n"
-            f"⭐️ Tarifingiz: {status}",
-            parse_mode="Markdown"
-        )
-
-    # 4. REYTING
-    elif matn == "Reyting":
-        saralangan = sorted(foydalanuvchilar_balli.items(), key=lambda x: x[1].get("ball", 0), reverse=True)
-        reyting_matni = "🏆 Eng bilimdon huquqshunoslar (Top-10):\n\n"
-        medallar = {1: "🥇", 2: "🥈", 3: "🥉"}
-        mening_ornim = None
-
-        for i, (uid, u) in enumerate(saralangan, 1):
-            if uid == user_id:
-                mening_ornim = i
-            if i <= 10:
-                belgi = medallar.get(i, f"{i}.")
-                reyting_matni += f"{belgi} {u.get('ism', 'Foydalanuvchi')} — {u.get('ball', 0)} ball\n"
-
-        if mening_ornim:
-            reyting_matni += f"\n📍 Sizning umumiy reytingdagi o'rningiz: {mening_ornim}-o'rin"
-
-        bot.send_message(message.chat.id, reyting_matni, parse_mode="Markdown")
-
-    # 4. REYTING
-    elif matn == "Reyting":
-        saralangan = sorted(foydalanuvchilar_balli.values(), key=lambda x: x["ball"], reverse=True)
-        reyting_matni = "🏆 Top foydalanuvchilar reytingi:\n\n"
-        for i, u in enumerate(saralangan[:10], 1):
-            reyting_matni += f"{i}. {u['ism']} — {u['ball']} ball\n"
-        bot.send_message(message.chat.id, reyting_matni)
-
-    # 5. PREMIUM OBUNA
-    elif matn == "Premium obuna":
-        if user_id in premium_users:
-            bot.send_message(
-                message.chat.id,
-                "💎 Sizda Premium obuna faollashtirilgan!\n\n"
-                "✅ Barcha huquqiy testlar va qonun moddalari siz uchun to'liq ochiq.\n"
-                "Bilim olishda davom eting!",
-                parse_mode="Markdown"
-            )
-        else:
-            matn_premium = (
-                "💎 PREMIUM OBUNA IMKONIYATLARI:\n\n"
-                "✅ Barcha mavzular bo'yicha yopiq testlar\n"
-                "✅ Konstitutsiya va kodekslarning to'liq bazasi\n"
-                "✅ Kunlik cheksiz test ishlash imkoniyati\n"
-                "✅ Admin tomonidan tezkor qo'llab-quvvatlash\n\n"
-                "💳 Obuna narxi: oyiga 29 000 so'm\n"
-                "📥 To'lov uchun karta (ustiga bosing):\n"
-                + chr(96) + "5614681229045640" + chr(96) + " (Azimov Behruz)\n\n"
-                "📸 To'lov qilgach, chek rasmini shu yerga yuboring!"
-            )
-            bot.send_message(message.chat.id, matn_premium, parse_mode="Markdown")
-    elif "kunlik viktorina" in matn:
-        kunlik_viktorina_boshlash(message)        
-    elif "taklif qilish" in matn:
-        bot_username = bot.get_me().username
-        s = chr(47)
-        havola = "https:" + s + s + "t" + ".me" + s + str(bot_username) + "?start=" + str(user_id)
-        user_data = foydalanuvchilar_balli.get(user_id, {})
-        taklif = user_data.get("takliflar", 0) if isinstance(user_data, dict) else 0
-
-        ulashish_matni = (
-            "Huquq%20fanidan%20Milliy%20sertifikat%20va%20OTM%20imtihonlariga%20tayyorlanayapsizmi%3F%0A"
-            "Testlar%20ishlang%2C%20Konstitutsiya%20moddalarini%20o%27rganing%20va%20reytingda%20bellashing%21"
-        )
-        share_url = "https:" + s + s + "t" + ".me" + s + "share" + s + "url?url=" + havola + "&text=" + ulashish_matni
-
-        markup = types.InlineKeyboardMarkup()
-        markup.add(types.InlineKeyboardButton("📤 Do'stlarga ulashish", url=share_url))
-
-        bot.send_message(
-            message.chat.id,
-            f"🤝 DO'STLARNI TAKLIF QILISH TIZIMI\n\n"
-            f"Har bir taklif qilgan do'stingiz uchun +15 ball beriladi!\n"
-            f"👥 Siz taklif qilgan do'stlar: {taklif} nafar\n\n"
-            f"🔗 Sizning shaxsiy havolangiz (nusxalash uchun ustiga bosing):\n"
-            f"{havola}\n\n"
-            f"Yoki quyidagi tugma orqali to'g'ridan-to'g'ri do'stlaringizga yuboring:",
-            parse_mode="Markdown",
-            reply_markup=markup
-        )
-ADMIN_ID = 8311257762
-
-
-@bot.message_handler(content_types=['photo'])
-@bot.message_handler(content_types=['photo'])
-def check_qabul_qilish(message):
-    bot.send_message(message.chat.id, "✅ Chek qabul qilindi! Admin tekshirib, tez orada Premium obunangizni faollashtiradi.")
-    bot.forward_message(ADMIN_ID, message.chat.id, message.message_id)
-
-    ism = message.from_user.first_name
-    username = f"@{message.from_user.username}" if message.from_user.username else "yo'q"
-
-    markup = types.InlineKeyboardMarkup()
-    btn_ok = types.InlineKeyboardButton("✅ Tasdiqlash", callback_data=f"ok_{message.chat.id}")
-    btn_no = types.InlineKeyboardButton("❌ Rad etish", callback_data=f"no_{message.chat.id}")
-    markup.add(btn_ok, btn_no)
-
-    bot.send_message(
-        ADMIN_ID,
-        f"👤 Yangi to'lov cheki!\n\n"
-        f"• Ism: {ism}\n"
-        f"• Username: {username}\n"
-        f"• ID: {message.chat.id}",
-        parse_mode="Markdown",
-        reply_markup=markup
-    )
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith(("ok_", "no_")))
-@bot.message_handler(commands=['admin'])
-def admin_panel_ochish(message):
-    if message.chat.id == ADMIN_ID:
-        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
-        markup.add(types.KeyboardButton("📊 Statistika"), types.KeyboardButton("📢 Hammaga xabar yuborish"))
-        markup.add(types.KeyboardButton("💎 Premium berish"), types.KeyboardButton("💰 Ball qo'shish"))
-        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
-        bot.send_message(
-            message.chat.id,
-            "⚙️ Admin boshqaruv paneliga xush kelibsiz!\n\nKerakli bo'limni tanlang:",
-            parse_mode="Markdown",
-            reply_markup=markup
-        )
-
-@bot.message_handler(func=lambda m: m.chat.id == ADMIN_ID and m.text in ["📊 Statistika", "📢 Hammaga xabar yuborish", "💎 Premium berish", "💰 Ball qo'shish"])
-def admin_tugmalari(message):
-    matn = message.text
-    if matn == "📊 Statistika":
-        jami_users = len(foydalanuvchilar_balli)
-        jami_premium = len(premium_users)
-        jami_test = len(testlar)
-        jami_modda = len(konstitutsiya_moddalari)
-        bot.send_message(
-            message.chat.id,
-            f"📊 Botning joriy statistikasi:\n\n"
-            f"👥 Jami foydalanuvchilar: {jami_users} nafar\n"
-            f"💎 Premium obunachilar: {jami_premium} nafar\n"
-            f"📝 Bazadagi testlar: {jami_test} ta\n"
-            f"📜 Bazadagi moddalar: {jami_modda} ta",
-            parse_mode="Markdown"
-        )
-    elif matn == "📢 Hammaga xabar yuborish":
-        admin_holati[ADMIN_ID] = "rassilka"
-        bot.send_message(message.chat.id, "📢 Barcha foydalanuvchilarga yuboriladigan xabar matnini yozing (bekor qilish uchun ⬅️ Asosiy menyu bosing):", parse_mode="Markdown")
-    elif matn == "💎 Premium berish":
-        admin_holati[ADMIN_ID] = "premium_berish"
-        bot.send_message(message.chat.id, "💎 Premium beriladigan foydalanuvchining Telegram ID raqamini yuboring:", parse_mode="Markdown")
-    elif matn == "💰 Ball qo'shish":
-        admin_holati[ADMIN_ID] = "ball_qoshish"
-        bot.send_message(message.chat.id, "💰 Foydalanuvchi ID raqami va ballni bitta bo'sh joy bilan yozing.\nMasalan: 123456789 50", parse_mode="Markdown")
-
-@bot.message_handler(func=lambda m: m.chat.id == ADMIN_ID and ADMIN_ID in admin_holati)
-def admin_amalini_bajarish(message):
-    if message.text in ["📚 Huquqiy testlar", "🎯 Kunlik viktorina", "📖 Qonunchilik", "📊 Natijalarim", "🏆 Reyting", "🤝 Do'stlarni taklif qilish", "💎 Premium obuna", "⬅️ Asosiy menyu"]:
-        del admin_holati[ADMIN_ID]
-        bot.send_message(message.chat.id, "🏠 Asosiy menyu:", reply_markup=asosiy_menyu())
-        return
-
-    holat = admin_holati.pop(ADMIN_ID)
-
-    if holat == "rassilka":
-        yuborildi = 0
-        for uid in list(foydalanuvchilar_balli.keys()):
-            try:
-                bot.send_message(uid, f"📢 Yangilik:\n\n{message.text}", parse_mode="Markdown")
-                yuborildi += 1
-            except Exception:
-                pass
-        bot.send_message(message.chat.id, f"✅ Xabar {yuborildi} nafar foydalanuvchiga muvaffaqiyatli yuborildi!", parse_mode="Markdown")
-
-    elif holat == "premium_berish":
-        if message.text.strip().isdigit():
-            uid = int(message.text.strip())
-            premium_users.add(uid)
-            bazani_saqlash()
-            bot.send_message(message.chat.id, f"✅ {uid} foydalanuvchisiga 💎 Premium faollashtirildi!", parse_mode="Markdown")
-            try:
-                bot.send_message(uid, "🎉 Tabriklaymiz! Admin tomonidan sizga 💎 Premium obuna faollashtirildi!", parse_mode="Markdown")
-            except Exception:
-                pass
-        else:
-            bot.send_message(message.chat.id, "❌ Xato! Faqat raqamlardan iborat ID kiriting.")
-
-    elif holat == "ball_qoshish":
-        qismlar = message.text.strip().split()
-        if len(qismlar) == 2 and qismlar[0].isdigit() and qismlar[1].lstrip("-").isdigit():
-            uid = int(qismlar[0])
-            qoshiladigan_ball = int(qismlar[1])
-            if uid in foydalanuvchilar_balli:
-                foydalanuvchilar_balli[uid]["ball"] += qoshiladigan_ball
-                bazani_saqlash()
-                bot.send_message(message.chat.id, f"✅ {uid} hisobiga {qoshiladigan_ball} ball qo'shildi!", parse_mode="Markdown")
-                try:
-                    bot.send_message(uid, f"🎁 Admin tomonidan sizga {qoshiladigan_ball} ball taqdim etildi!", parse_mode="Markdown")
-                except Exception:
-                    pass
-            else:
-                bot.send_message(message.chat.id, "❌ Bunday ID raqamli foydalanuvchi bazada topilmadi.")
-        else:
-            bot.send_message(message.chat.id, "❌ Noto'g'ri format! Masalan: 123456789 50 ko'rinishida yozing.", parse_mode="Markdown")
-def admin_javobi(call):
-    action, user_id = call.data.split("_")
-    user_id = int(user_id)
-
-    if action == "ok":
-        premium_users.add(user_id)
-        bazani_saqlash()
-        bot.send_message(user_id, "🎉 Tabriklaymiz! Sizning Premium obunangiz muvaffaqiyatli faollashtirildi!")
-        bot.edit_message_text(f"✅ Foydalanuvchi ({user_id}) uchun Premium tasdiqlandi!", call.message.chat.id, call.message.message_id, parse_mode="Markdown")
-    else:
-        bot.send_message(user_id, "❌ Kechirasiz, yuborilgan to'lov cheki tasdiqlanmadi. Ma'lumotlarni tekshirib qayta yuboring.")
-        bot.edit_message_text(f"❌ Foydalanuvchi ({user_id}) cheki rad etildi.", call.message.chat.id, call.message.message_id, parse_mode="Markdown")
-import os
-from threading import Thread
-from http.server import HTTPServer, BaseHTTPRequestHandler
-
-class SimpleHandler(BaseHTTPRequestHandler):
-    def do_GET(self):
-        self.send_response(200)
-        self.end_headers()
-        self.wfile.write(b"Bot ishlamoqda!")
-
-def run_server():
-    port = int(os.environ.get("PORT", 8080))
-    server = HTTPServer(("0.0.0.0", port), SimpleHandler)
-    server.serve_forever()
-@bot.message_handler(func=lambda m: m.text == "🎯 Kunlik viktorina")
 def kunlik_viktorina_boshlash(message):
     user_id = message.from_user.id
     bugun = time.strftime("%Y-%m-%d")
@@ -853,8 +438,7 @@ def viktorina_savol_yuborish(chat_id, user_id):
         parse_mode="Markdown",
         reply_markup=markup
     )
-
-@bot.callback_query_handler(func=lambda call: call.data.startswith("vik_"))
+    @bot.callback_query_handler(func=lambda call: call.data.startswith("vik_"))
 def viktorina_javob(call):
     user_id = call.from_user.id
     holat = viktorina_holati.get(user_id)
@@ -888,5 +472,200 @@ def viktorina_javob(call):
     )
     holat["indeks"] += 1
     viktorina_savol_yuborish(call.message.chat.id, user_id)
+
+@bot.callback_query_handler(func=lambda call: call.data.startswith(("ok_", "no_")))
+def admin_javobi(call):
+    action, uid_str = call.data.split("_")
+    uid = int(uid_str)
+
+    if action == "ok":
+        premium_users.add(uid)
+        bazani_saqlash()
+        bot.send_message(uid, "🎉 Tabriklaymiz! Sizning 💎 Premium obunangiz muvaffaqiyatli faollashtirildi!")
+        bot.edit_message_text(f"✅ Foydalanuvchi ({uid}) uchun Premium tasdiqlandi!", call.message.chat.id, call.message.message_id)
+    else:
+        bot.send_message(uid, "❌ Kechirasiz, yuborilgan to'lov cheki tasdiqlanmadi. Ma'lumotlarni tekshirib qayta yuboring.")
+        bot.edit_message_text(f"❌ Foydalanuvchi ({uid}) cheki rad etildi.", call.message.chat.id, call.message.message_id)
+
+@bot.message_handler(content_types=['photo'])
+def check_qabul_qilish(message):
+    bot.send_message(message.chat.id, "✅ Chek qabul qilindi! Admin tekshirib, tez orada Premium obunangizni faollashtiradi.")
+    bot.forward_message(ADMIN_ID, message.chat.id, message.message_id)
+
+    ism = message.from_user.first_name
+    username = f"@{message.from_user.username}" if message.from_user.username else "yo'q"
+
+    markup = types.InlineKeyboardMarkup()
+    btn_ok = types.InlineKeyboardButton("✅ Tasdiqlash", callback_data=f"ok_{message.chat.id}")
+    btn_no = types.InlineKeyboardButton("❌ Rad etish", callback_data=f"no_{message.chat.id}")
+    markup.add(btn_ok, btn_no)
+
+    bot.send_message(
+        ADMIN_ID,
+        f"👤 Yangi to'lov cheki!\n\n"
+        f"• Ism: {ism}\n"
+        f"• Username: {username}\n"
+        f"• ID: {message.chat.id}",
+        parse_mode="Markdown",
+        reply_markup=markup
+    )
+
+    if "Kunlik viktorina" in matn:
+        kunlik_viktorina_boshlash(message)
+
+    elif "Huquqiy testlar" in matn:
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        markup.add(types.KeyboardButton("📘 1-kun: Shaxs, jamiyat va davlat"))
+        markup.add(types.KeyboardButton("🎲 Aralash testlar (10 ta)"))
+        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
+        bot.send_message(message.chat.id, "📚 Huquqiy testlar bo'limi\n\nYo'nalishni tanlang:", parse_mode="Markdown", reply_markup=markup)
+
+    elif matn in ["📘 1-kun: Shaxs, jamiyat va davlat", "🎲 Aralash testlar (10 ta)"]:
+        tanlangan = random.sample(testlar, len(testlar)) if "1-kun" in matn else random.sample(testlar, min(10, len(testlar)))
+        foydalanuvchi_testlari[user_id] = {"savollar": tanlangan, "indeks": 0, "togri_soni": 0}
+        savol_yuborish(message.chat.id, user_id)
+
+    elif matn.startswith(("A)", "B)", "C)", "D)")):
+        if user_id in foydalanuvchi_testlari:
+            holat = foydalanuvchi_testlari[user_id]
+            indeks = holat["indeks"]
+            savollar_royxati = holat["savollar"]
+            if indeks < len(savollar_royxati):
+                togri_javob = savollar_royxati[indeks]["togri"]
+                if matn == togri_javob:
+                    foydalanuvchilar_balli[user_id]["ball"] += 10
+                    holat["togri_soni"] += 1
+                    bazani_saqlash()
+                    bot.send_message(message.chat.id, "✅ To'g'ri! +10 ball qo'shildi.")
+                else:
+                    bot.send_message(message.chat.id, f"❌ Noto'g'ri!\nTo'g'ri javob: {togri_javob}")
+
+                holat["indeks"] += 1
+                if holat["indeks"] < len(savollar_royxati):
+                    savol_yuborish(message.chat.id, user_id)
+                else:
+                    jami = len(savollar_royxati)
+                    togri = holat["togri_soni"]
+                    del foydalanuvchi_testlari[user_id]
+                    bot.send_message(
+                        message.chat.id,
+                        f"🏁 Test yakunlandi!\n\n📊 Natija: {jami} tadan {togri} ta to'g'ri\n💰 Ball: +{togri * 10}\n🏆 Jami: {foydalanuvchilar_balli[user_id]['ball']} ball",
+                        parse_mode="Markdown",
+                        reply_markup=asosiy_menyu()
+                    )
+
+    elif "Qonunchilik" in matn:
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        markup.add(types.KeyboardButton("📘 1-kun: Konstitutsiya (1–21-m)"))
+        markup.add(types.KeyboardButton("📖 Atamalar lug'ati"), types.KeyboardButton("🔍 Modda qidirish"))
+        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
+        bot.send_message(message.chat.id, "⚖️ Qonunchilik to'plami\n\nBo'limni tanlang yoki modda raqamini yozing:", parse_mode="Markdown", reply_markup=markup)
+
+    elif matn == "📘 1-kun: Konstitutsiya (1–21-m)":
+        markup = types.ReplyKeyboardMarkup(resize_keyboard=True)
+        markup.add(types.KeyboardButton("I bob (1–6-moddalar)"), types.KeyboardButton("II bob (7–14-moddalar)"))
+        markup.add(types.KeyboardButton("III–IV bob (15–18-moddalar)"), types.KeyboardButton("V bob (19–21-moddalar)"))
+        markup.add(types.KeyboardButton("⬅️ Asosiy menyu"))
+        bot.send_message(message.chat.id, "📜 Konstitutsiya (1–21-moddalar)\n\nBobni tanlang:", parse_mode="Markdown", reply_markup=markup)
+
+    elif matn == "I bob (1–6-moddalar)":
+        bot.send_message(message.chat.id, "📌 I bob (1–6-m):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(1, 7)), parse_mode="Markdown")
+
+    elif matn == "II bob (7–14-moddalar)":
+        bot.send_message(message.chat.id, "📌 II bob (7–14-m):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(7, 15)), parse_mode="Markdown")
+
+    elif matn == "III–IV bob (15–18-moddalar)":
+        bot.send_message(message.chat.id, "📌 III–IV bob (15–18-m):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(15, 19)), parse_mode="Markdown")elif matn == "V bob (19–21-moddalar)":
+        bot.send_message(message.chat.id, "📌 V bob (19–21-m):\n\n" + "\n\n".join(konstitutsiya_moddalari[i] for i in range(19, 22)), parse_mode="Markdown")
+
+    elif matn == "📖 Atamalar lug'ati":
+        bot.send_message(
+            message.chat.id,
+            "📖 Yuridik atamalar:\n\n"
+            "• Shaxs — huquqiy munosabatlarning alohida ishtirokchisi.\n"
+            "• Jamiyat — muayyan hududda birlashgan kishilar jamoasi.\n"
+            "• Davlat — suverenitetga ega mustaqil siyosiy tashkilot.\n"
+            "• Konfederatsiya — suverenitetini saqlagan davlatlar ittifoqi.\n"
+            "• Pluralizm — fikrlar turli xilligi.\n"
+            "• SMART — aniq, o'lchovli, erishsa bo'ladigan, hayotiy, vaqtli maqsad.",
+            parse_mode="Markdown"
+        )
+
+    elif matn == "🔍 Modda qidirish":
+        bot.send_message(message.chat.id, "🔍 Modda raqamini yozing (masalan: 15):", parse_mode="Markdown")
+
+    elif matn.replace("-modda", "").strip().isdigit():
+        modda_raqami = int(matn.replace("-modda", "").strip())
+        if modda_raqami in konstitutsiya_moddalari:
+            bot.send_message(message.chat.id, f"📜 {konstitutsiya_moddalari[modda_raqami]}", parse_mode="Markdown")
+        else:
+            bot.send_message(message.chat.id, f"⏳ {modda_raqami}-modda tez orada qo'shiladi! Hozircha 1–21-moddalar mavjud.", parse_mode="Markdown")
+
+    elif "Natijalarim" in matn:
+        user_info = foydalanuvchilar_balli.get(user_id, {"ism": message.from_user.first_name, "ball": 0, "takliflar": 0})
+        ball = user_info.get("ball", 0)
+        taklif = user_info.get("takliflar", 0)
+        status = "💎 Premium obuna" if user_id in premium_users else "🆓 Oddiy tarif"
+        daraja = "🏛 Oliy sudya" if ball >= 300 else ("👔 Advokat" if ball >= 150 else ("⚖️ Yurist maslahatchi" if ball >= 50 else "🎓 Huquqshunos talaba"))
+        bot.send_message(
+            message.chat.id,
+            f"📊 Shaxsiy kabinet:\n\n👤 Ism: {user_info.get('ism')}\n🎖 Unvon: {daraja}\n💰 Ball: {ball} ball\n👥 Takliflar: {taklif} nafar\n⭐️ Tarif: {status}",
+            parse_mode="Markdown"
+        )
+
+    elif "Reyting" in matn:
+        saralangan = sorted(foydalanuvchilar_balli.items(), key=lambda x: x[1].get("ball", 0), reverse=True)
+        reyting_matni = "🏆 Top-10 huquqshunoslar:\n\n"
+        medallar = {1: "🥇", 2: "🥈", 3: "🥉"}
+        mening_ornim = None
+        for i, (uid, u) in enumerate(saralangan, 1):
+            if uid == user_id:
+                mening_ornim = i
+            if i <= 10:
+                reyting_matni += f"{medallar.get(i, f'{i}.')} {u.get('ism', 'Foydalanuvchi')} — {u.get('ball', 0)} ball\n"
+        if mening_ornim:
+            reyting_matni += f"\n📍 Sizning o'rningiz: {mening_ornim}-o'rin"
+        bot.send_message(message.chat.id, reyting_matni, parse_mode="Markdown")
+
+    elif "Premium obuna" in matn:
+        if user_id in premium_users:
+            bot.send_message(message.chat.id, "💎 Sizda Premium obuna faol! Barcha testlar va moddalar ochiq.", parse_mode="Markdown")
+        else:
+            matn_premium = (
+                "💎 PREMIUM OBUNA:\n\n✅ Barcha yopiq testlar va moddalar\n✅ Cheksiz test ishlash\n\n"
+                "💳 Narxi: oyiga 29 000 so'm\n📥 Karta: " + chr(96) + "5614681229045640" + chr(96) + " (Azimov Behruz)\n\n"
+                "📸 To'lov qilgach, chek rasmini shu yerga yuboring!"
+            )
+            bot.send_message(message.chat.id, matn_premium, parse_mode="Markdown")
+
+    elif "taklif qilish" in matn:
+        bot_username = bot.get_me().username
+        s = chr(47)
+        havola = "https:" + s + s + "t" + ".me" + s + str(bot_username) + "?start=" + str(user_id)user_data = foydalanuvchilar_balli.get(user_id, {})
+        taklif = user_data.get("takliflar", 0) if isinstance(user_data, dict) else 0
+        ulashish_matni = "Huquq%20fanidan%20Milliy%20sertifikat%20va%20OTM%20imtihonlariga%20tayyorlaning%21"
+        share_url = "https:" + s + s + "t" + ".me" + s + "share" + s + "url?url=" + havola + "&text=" + ulashish_matni
+        markup = types.InlineKeyboardMarkup()
+        markup.add(types.InlineKeyboardButton("📤 Do'stlarga ulashish", url=share_url))
+        bot.send_message(
+            message.chat.id,
+            f"🤝 DO'STLARNI TAKLIF QILISH\n\nHar bir do'stingiz uchun +15 ball!\n👥 Takliflar: {taklif} nafar\n\n🔗 Havolangiz:\n{havola}",
+            parse_mode="Markdown",
+            reply_markup=markup
+        )
+
+class SimpleHandler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        self.send_response(200)
+        self.end_headers()
+        self.wfile.write(b"Bot ishlamoqda!")
+
+def run_server():
+    port = int(os.environ.get("PORT", 8080))
+    server = HTTPServer(("0.0.0.0", port), SimpleHandler)
+    server.serve_forever()
+
 Thread(target=run_server).start()
-bot.infinity_polling(timeout=10,long_polling_timeout=5)
+bot.infinity_polling(timeout=10, long_polling_timeout=5)
+    
+        
